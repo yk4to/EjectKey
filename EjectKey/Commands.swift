@@ -30,11 +30,17 @@ extension AppModel {
     
     // Ejecting the disk through one of its volumes also unmounts the others
     private func eject(_ volumes: [Volume], ejectsDisk: Bool) {
-        guard let volume = volumes.first else {
+        let ids = volumes.map(\.id)
+        // Once a volume is gone, its path belongs to the startup disk
+        guard let volume = volumes.first, ejectingVolumeIds.isDisjoint(with: ids) else {
             return
         }
+        ejectingVolumeIds.formUnion(ids)
         
         Task {
+            defer {
+                ejectingVolumeIds.subtract(ids)
+            }
             do {
                 try await volume.unmount(unmountAndEject: ejectsDisk, withoutUI: false)
                 await notifyEjected(volumes, diskWasEjected: ejectsDisk)
