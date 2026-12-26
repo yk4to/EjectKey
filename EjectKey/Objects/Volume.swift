@@ -124,29 +124,25 @@ nonisolated struct Volume: Sendable {
         return nil
     }
     
-    // Off the main thread because lsof can take a long time
+    // Off the main thread because every process has to be checked
     @concurrent
     func getCulpritApps() async -> [NSRunningApplication] {
         let volumePath = url.path(percentEncoded: false)
-        let command = Command("/usr/sbin/lsof", ["-Fn", "+D", volumePath])
+        // Files opened only for events do not prevent the volume from being unmounted
+        let flags = UInt32(PROC_LISTPIDSPATH_PATH_IS_VOLUME | PROC_LISTPIDSPATH_EXCLUDE_EVTONLY)
         
-        guard let result = command.run() else {
+        let maxSize = proc_listpidspath(UInt32(PROC_ALL_PIDS), 0, volumePath, flags, nil, 0)
+        if maxSize <= 0 {
             return []
         }
         
-        let lines = result.components(separatedBy: .newlines)
+        var pids = [pid_t](repeating: 0, count: Int(maxSize) / MemoryLayout<pid_t>.stride)
+        let size = proc_listpidspath(UInt32(PROC_ALL_PIDS), 0, volumePath, flags, &pids, maxSize)
+        if size <= 0 {
+            return []
+        }
         
-        let pids = lines.compactMap({ line in
-            if line.starts(with: "p") {
-                return Int32(line.dropFirst(1))
-            } else {
-                return nil
-            }
-        }).unique
-        
-        let apps = pids.compactMap({ NSRunningApplication(processIdentifier: $0) })
-        
-        return apps
+        return pids.prefix(Int(size) / MemoryLayout<pid_t>.stride).compactMap({ NSRunningApplication(processIdentifier: $0) })
     }
     
     @concurrent

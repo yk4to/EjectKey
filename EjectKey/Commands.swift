@@ -40,7 +40,7 @@ extension AppModel {
                 await notifyEjected(volumes, diskWasEjected: ejectsDisk)
             } catch {
                 await notifyEjectionFailed(volumes, error: error)
-                await showQuitDialog(for: volumes)
+                await showQuitDialog(for: volumes, error: error)
             }
         }
     }
@@ -80,7 +80,7 @@ extension AppModel {
         )
     }
     
-    private func showQuitDialog(for volumes: [Volume]) async {
+    private func showQuitDialog(for volumes: [Volume], error: Error) async {
         if !AppSettings.shared.showQuitDialogWhenEjectionFails {
             return
         }
@@ -88,6 +88,12 @@ extension AppModel {
         var culpritApps: [NSRunningApplication] = []
         for volume in volumes {
             culpritApps += await volume.getCulpritApps()
+        }
+        // An app can also refuse the ejection without having a file open
+        if let pid = (error as NSError).userInfo[NSFileManagerUnmountDissentingProcessIdentifierErrorKey] as? pid_t,
+            let app = NSRunningApplication(processIdentifier: pid)
+        {
+            culpritApps.append(app)
         }
         culpritApps = culpritApps.unique
         
