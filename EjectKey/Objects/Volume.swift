@@ -13,7 +13,7 @@
 import Cocoa
 import IOKit.kext
 
-struct Volume: Sendable {
+nonisolated struct Volume: Sendable {
     
     let bsdName: String
     let name: String

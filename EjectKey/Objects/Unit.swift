@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Unit: Sendable {
+nonisolated struct Unit: Sendable {
     let deviceModel: String
     let deviceVendor: String
     let deviceProtocol: String

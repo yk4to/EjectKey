@@ -9,7 +9,7 @@ import Foundation
 
 // ref: https://stackoverflow.com/questions/27624331/unique-values-of-array-in-swift
 
-extension Array where Element: Equatable {
+nonisolated extension Array where Element: Equatable {
     var unique: [Element] {
         var uniqueValues: [Element] = []
         forEach { item in
