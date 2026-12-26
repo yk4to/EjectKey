@@ -104,7 +104,7 @@ nonisolated struct Volume: Sendable {
     }
     
     private func getIconPath() -> String? {
-        let iconPath = url.appending(path: "/.VolumeIcon.icns").path()
+        let iconPath = url.appending(path: "/.VolumeIcon.icns").path(percentEncoded: false)
         
         if FileManager.default.fileExists(atPath: iconPath) {
             return iconPath
