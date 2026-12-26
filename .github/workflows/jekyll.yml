@@ -34,7 +34,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
-          ruby-version: '3.3' # Jekyll 4.3.1 does not run on 3.4
+          ruby-version: '3.2' # Jekyll 4.3.1 does not run on 3.3 or later
       - name: Build
         env:
           JEKYLL_GITHUB_TOKEN: ${{ github.token }}
