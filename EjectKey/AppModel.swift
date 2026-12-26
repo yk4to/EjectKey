@@ -15,6 +15,7 @@ final class AppModel: ObservableObject {
     
     let userNotificationCenter = UNUserNotificationCenter.current()
     
+    @MainActor
     init() {
         // For debug
         // AppSettings.shared.isFirstLaunch = true
