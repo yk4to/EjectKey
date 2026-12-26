@@ -33,7 +33,6 @@ extension AppModel {
         checkEjectedVolumes(old: oldVolumes, new: newVolumes)
     }
     
-    @MainActor
     func setShortcutObservers() {
         KeyboardShortcuts.onKeyDown(for: .ejectAllVolumes) {
             self.ejectAll()

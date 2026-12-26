@@ -11,14 +11,14 @@ import SwiftUI
 struct EjectKeyApp: App {
     private let settings = AppSettings.shared
     
-    @StateObject var model = AppModel()
-    @StateObject var updaterViewModel = UpdaterViewModel()
+    @State private var model = AppModel()
+    @State private var updaterViewModel = UpdaterViewModel()
     
     var body: some Scene {
         
         MenuBarExtra {
             MenuView(model: model)
-                .environmentObject(updaterViewModel)
+                .environment(updaterViewModel)
         } label: {
             Image(systemName: "eject.fill")
             if !(settings.doNotDisplayNumbersWhenNothingIsConnected && model.allVolumes.isEmpty) {
@@ -28,7 +28,7 @@ struct EjectKeyApp: App {
         }
         Settings {
             SettingsView()
-                .environmentObject(updaterViewModel)
+                .environment(updaterViewModel)
         }
     }
 }
