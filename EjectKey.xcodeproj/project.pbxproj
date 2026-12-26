@@ -20,7 +20,6 @@
 		D6288B0C289EC69D00F80FF1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288B0B289EC69D00F80FF1 /* SettingsView.swift */; };
 		D6288B0E289EC6F700F80FF1 /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288B0D289EC6F700F80FF1 /* GeneralView.swift */; };
 		D6288B14289EC73F00F80FF1 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288B13289EC73F00F80FF1 /* NotificationsView.swift */; };
-		D6288B19289EC7B600F80FF1 /* Unique.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288B18289EC7B600F80FF1 /* Unique.swift */; };
 		D6A0C0032EFE000000F80FF1 /* UnifiedToolbarStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A0C0042EFE000000F80FF1 /* UnifiedToolbarStyle.swift */; };
 		D6288B4128A0CB9800F80FF1 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = D6288B4028A0CB9800F80FF1 /* KeyboardShortcuts */; };
 		D6288B4328A0CBB500F80FF1 /* Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288B4228A0CBB500F80FF1 /* Shortcuts.swift */; };
@@ -51,7 +50,6 @@
 		D6288B0B289EC69D00F80FF1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		D6288B0D289EC6F700F80FF1 /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
 		D6288B13289EC73F00F80FF1 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
-		D6288B18289EC7B600F80FF1 /* Unique.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Unique.swift; sourceTree = "<group>"; };
 		D6A0C0042EFE000000F80FF1 /* UnifiedToolbarStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnifiedToolbarStyle.swift; sourceTree = "<group>"; };
 		D6288B3E289F44D100F80FF1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D6288B4228A0CBB500F80FF1 /* Shortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcuts.swift; sourceTree = "<group>"; };
@@ -155,7 +153,6 @@
 			isa = PBXGroup;
 			children = (
 				D696B792291367FD001DD6FE /* Hidden.swift */,
-				D6288B18289EC7B600F80FF1 /* Unique.swift */,
 				D6A0C0042EFE000000F80FF1 /* UnifiedToolbarStyle.swift */,
 				D6EF55AB2962F76C002E36EC /* UpdaterViewModel.swift */,
 			);
@@ -246,7 +243,6 @@
 				D6288AFC289EC43400F80FF1 /* Notifications.swift in Sources */,
 				D6288B01289EC47D00F80FF1 /* AppSettings.swift in Sources */,
 				D65DE2852A19F40D0051AAE3 /* SettingsForm.swift in Sources */,
-				D6288B19289EC7B600F80FF1 /* Unique.swift in Sources */,
 				D6A0C0032EFE000000F80FF1 /* UnifiedToolbarStyle.swift in Sources */,
 				D6EEFE192962C335002B64AA /* Unit.swift in Sources */,
 				D6288AFA289EC41900F80FF1 /* Observers.swift in Sources */,

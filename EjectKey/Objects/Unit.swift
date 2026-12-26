@@ -28,7 +28,7 @@ nonisolated struct Unit: Sendable {
         self.deviceProtocol = firstVolume.deviceProtocol
         self.isDiskImage = firstVolume.isDiskImage
         
-        self.numbers = volumes.map(\.unitNumber).unique.sorted()
+        self.numbers = Set(volumes.map(\.unitNumber)).sorted()
         self.minNumber = numbers.min() ?? 0
     }
 }
