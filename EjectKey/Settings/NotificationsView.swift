@@ -34,16 +34,14 @@ struct NotificationsView: View {
                 Toggle(String(localized: .soundWhenSendingNotifications), isOn: $settings.soundWhenSendingNotifications)
             }
         }
-        .onAppear {
-            checkAuthStatus()
+        .task {
+            await checkAuthStatus()
         }
     }
     
-    private func checkAuthStatus() {
-        let userNotificationCenter = UNUserNotificationCenter.current()
-        userNotificationCenter.getNotificationSettings { settings in
-            isAuthed = settings.authorizationStatus == .authorized
-        }
+    private func checkAuthStatus() async {
+        let notificationSettings = await UNUserNotificationCenter.current().notificationSettings()
+        isAuthed = notificationSettings.authorizationStatus == .authorized
     }
 }
 

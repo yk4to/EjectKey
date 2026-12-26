@@ -11,12 +11,10 @@
 // ref: https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverApp/Clover/Disks.swift
 
 import Cocoa
-import Dispatch
 import IOKit.kext
 
-class Volume {
+struct Volume: Sendable {
     
-    private let diskInfo: [NSString: Any]
     let bsdName: String
     let name: String
     let url: URL
@@ -30,6 +28,8 @@ class Volume {
     let id: String
     let isVirtual: Bool
     let isDiskImage: Bool
+    private let iconBundleIdentifier: String?
+    private let iconFileName: String?
     
     init?(url: URL) {
         guard let resourceValues = try? url.resourceValues(forKeys: [.volumeIsInternalKey, .volumeLocalizedFormatDescriptionKey]) else {
@@ -66,7 +66,6 @@ class Volume {
         
         let type = resourceValues.volumeLocalizedFormatDescription ?? ""
         
-        self.diskInfo = diskInfo
         self.bsdName = bsdName
         self.name = name
         self.url = url
@@ -80,6 +79,10 @@ class Volume {
         self.id = id
         self.isVirtual = deviceProtocol == "Virtual Interface"
         self.isDiskImage = self.isVirtual && deviceVendor == "Apple" && deviceModel == "Disk Image"
+        
+        let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary
+        self.iconBundleIdentifier = iconDict?[kCFBundleIdentifierKey as String] as? String
+        self.iconFileName = iconDict?[kIOBundleResourceFileKey] as? String
     }
     
     var icon: NSImage? {
@@ -90,16 +93,14 @@ class Volume {
         }
     }
     
-    func unmount(unmountAndEject: Bool, withoutUI: Bool, completionHandler: @escaping (Error?) -> Void) {
-        DispatchQueue.global(qos: .userInitiated).async {
-            let fileManager = FileManager.default
-            let options: FileManager.UnmountOptions = [
-                unmountAndEject ? .allPartitionsAndEjectDisk : [],
-                withoutUI ? .withoutUI : [],
-            ]
+    @concurrent
+    func unmount(unmountAndEject: Bool, withoutUI: Bool) async throws {
+        let options: FileManager.UnmountOptions = [
+            unmountAndEject ? .allPartitionsAndEjectDisk : [],
+            withoutUI ? .withoutUI : [],
+        ]
 
-            fileManager.unmountVolume(at: self.url, options: options, completionHandler: completionHandler)
-        }
+        try await FileManager.default.unmountVolume(at: url, options: options)
     }
     
     private func getIconPath() -> String? {
@@ -109,14 +110,13 @@ class Volume {
             return iconPath
         }
         
-        if let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary,
-            let iconName = iconDict.object(forKey: kIOBundleResourceFileKey) as? NSString
-        {
-            let identifier = iconDict.object(forKey: kCFBundleIdentifierKey as String) as! CFString
+        if let iconBundleIdentifier, let iconFileName {
+            let fileName = iconFileName as NSString
             
-            let bundleUrl = Unmanaged.takeRetainedValue(KextManagerCreateURLForBundleIdentifier(kCFAllocatorDefault, identifier))() as URL
+            let bundleUrl =
+                Unmanaged.takeRetainedValue(KextManagerCreateURLForBundleIdentifier(kCFAllocatorDefault, iconBundleIdentifier as CFString))() as URL
             if let bundle = Bundle(url: bundleUrl),
-                let iconPath = bundle.path(forResource: iconName.deletingPathExtension, ofType: iconName.pathExtension)
+                let iconPath = bundle.path(forResource: fileName.deletingPathExtension, ofType: fileName.pathExtension)
             {
                 return iconPath
             }
@@ -124,7 +124,9 @@ class Volume {
         return nil
     }
     
-    func getCulpritApps() -> [NSRunningApplication] {
+    // Off the main thread because lsof can take a long time
+    @concurrent
+    func getCulpritApps() async -> [NSRunningApplication] {
         let volumePath = url.path(percentEncoded: false)
         let command = Command("/usr/sbin/lsof", ["-Fn", "+D", volumePath])
         
@@ -145,5 +147,22 @@ class Volume {
         let apps = pids.compactMap({ NSRunningApplication(processIdentifier: $0) })
         
         return apps
+    }
+    
+    @concurrent
+    func findDmgFiles() async -> [URL] {
+        let fileManager = FileManager.default
+        guard let downloadsDir = fileManager.urls(for: .downloadsDirectory, in: .userDomainMask).first,
+            let files = try? fileManager.contentsOfDirectory(atPath: downloadsDir.path())
+        else {
+            return []
+        }
+        
+        let fixedVolumeName = name.lowercased().replacingOccurrences(of: " ", with: "[ -_]*")
+        guard let regex = try? Regex("\(fixedVolumeName).*\\.dmg$") else {
+            return []
+        }
+        
+        return files.filter({ $0.lowercased().firstMatch(of: regex) != nil }).map({ downloadsDir.appending(path: $0) })
     }
 }
