@@ -2,7 +2,7 @@
 //  SettingsForm.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2023/05/21.
+//  Created by Yuta Kato on 2023/05/21.
 //
 
 // ref: https://github.com/CodeEditApp/CodeEdit/blob/main/CodeEdit/Features/Settings/Views/SettingsForm.swift

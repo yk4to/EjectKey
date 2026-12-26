@@ -2,7 +2,7 @@
 //  AboutView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/11/03.
+//  Created by Yuta Kato on 2022/11/03.
 //
 
 import SwiftUI
@@ -29,7 +29,7 @@ struct AboutView: View {
                         .textSelection(.enabled)
                     Spacer()
                         .frame(height: 10)
-                    Text("© 2022 fus1ondev. All rights reserved.")
+                    Text("© 2022 Yuta Kato. All rights reserved.")
                         .foregroundColor(Color.secondary)
                         .font(.callout)
                     Spacer()
@@ -40,7 +40,7 @@ struct AboutView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     HStack {
                         Button("GitHub") {
-                            if let url = URL(string: "https://github.com/fus1ondev/EjectKey") {
+                            if let url = URL(string: "https://github.com/yk4to/EjectKey") {
                                 NSWorkspace.shared.open(url)
                             }
                         }

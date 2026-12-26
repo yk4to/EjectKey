@@ -2,7 +2,7 @@
 //  MenuView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/11/02.
+//  Created by Yuta Kato on 2022/11/02.
 //
 
 import SwiftUI

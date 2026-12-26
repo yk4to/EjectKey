@@ -2,7 +2,7 @@
 //  ExperimentalView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2023/01/02.
+//  Created by Yuta Kato on 2023/01/02.
 //
 
 import SwiftUI
