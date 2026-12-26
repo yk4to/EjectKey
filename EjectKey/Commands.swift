@@ -160,34 +160,31 @@ extension AppModel {
             return
         }
         
-        let newIds = new.map(\.id)
-        let ejectedVolumes = old.filter({ !newIds.contains($0.id) })
+        // Writable images are skipped because they can hold the user's own data
+        let connectedImages = new.compactMap(\.diskImageURL)
+        let dmgFiles = old.filter(\.isDiskImageReadOnly).compactMap(\.diskImageURL).unique.filter({ url in
+            !connectedImages.contains(url)
+                && url.pathExtension.lowercased() == "dmg"
+                && FileManager.default.fileExists(atPath: url.path(percentEncoded: false))
+        })
+        if dmgFiles.isEmpty {
+            return
+        }
         
         Task {
-            for volume in ejectedVolumes {
-                if !volume.isDiskImage {
-                    return
+            alert(
+                alertStyle: .informational,
+                messageText: String(localized: .foundTheFollowingDmgFiles),
+                informativeText: dmgFiles.map({ ($0.path(percentEncoded: false) as NSString).abbreviatingWithTildeInPath }).joined(separator: "\n"),
+                buttonTitle: String(localized: .moveToTrash),
+                showCancelButton: true,
+                hasDestructiveAction: true
+            ) {
+                for dmgFile in dmgFiles {
+                    try? FileManager.default.trashItem(at: dmgFile, resultingItemURL: nil)
                 }
-                
-                let dmgFiles = await volume.findDmgFiles()
-                if dmgFiles.isEmpty {
-                    return
-                }
-                
-                alert(
-                    alertStyle: .informational,
-                    messageText: String(localized: .foundTheFollowingDmgFiles),
-                    informativeText: dmgFiles.map(\.lastPathComponent).joined(separator: "\n"),
-                    buttonTitle: String(localized: .moveToTrash),
-                    showCancelButton: true,
-                    hasDestructiveAction: true
-                ) {
-                    for dmgFile in dmgFiles {
-                        try? FileManager.default.trashItem(at: dmgFile, resultingItemURL: nil)
-                    }
-                    // Play the "Move to Trash" Sound
-                    AudioServicesPlaySystemSound(0x10)
-                }
+                // Play the "Move to Trash" Sound
+                AudioServicesPlaySystemSound(0x10)
             }
         }
     }

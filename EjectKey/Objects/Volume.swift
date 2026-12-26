@@ -28,6 +28,8 @@ nonisolated struct Volume: Sendable {
     let id: String
     let isVirtual: Bool
     let isDiskImage: Bool
+    let diskImageURL: URL?
+    let isDiskImageReadOnly: Bool
     private let iconBundleIdentifier: String?
     private let iconFileName: String?
     
@@ -79,6 +81,8 @@ nonisolated struct Volume: Sendable {
         self.id = id
         self.isVirtual = deviceProtocol == "Virtual Interface"
         self.isDiskImage = self.isVirtual && deviceVendor == "Apple" && deviceModel == "Disk Image"
+        self.diskImageURL = self.isDiskImage ? Self.getDiskImageURL(of: disk) : nil
+        self.isDiskImageReadOnly = Self.diskImageProperty("image-format-read-only", of: disk) as? Bool ?? false
         
         let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary
         self.iconBundleIdentifier = iconDict?[kCFBundleIdentifierKey as String] as? String
@@ -145,20 +149,23 @@ nonisolated struct Volume: Sendable {
         return pids.prefix(Int(size) / MemoryLayout<pid_t>.stride).compactMap({ NSRunningApplication(processIdentifier: $0) })
     }
     
-    @concurrent
-    func findDmgFiles() async -> [URL] {
-        let fileManager = FileManager.default
-        guard let downloadsDir = fileManager.urls(for: .downloadsDirectory, in: .userDomainMask).first,
-            let files = try? fileManager.contentsOfDirectory(atPath: downloadsDir.path())
-        else {
-            return []
+    private static func diskImageProperty(_ key: String, of disk: DADisk) -> Any? {
+        let media = DADiskCopyIOMedia(disk)
+        defer {
+            IOObjectRelease(media)
         }
-        
-        let fixedVolumeName = name.lowercased().replacingOccurrences(of: " ", with: "[ -_]*")
-        guard let regex = try? Regex("\(fixedVolumeName).*\\.dmg$") else {
-            return []
+        let options = IOOptionBits(kIORegistryIterateRecursively | kIORegistryIterateParents)
+        return IORegistryEntrySearchCFProperty(media, kIOServicePlane, key as CFString, kCFAllocatorDefault, options)
+    }
+    
+    private static func getDiskImageURL(of disk: DADisk) -> URL? {
+        // macOS has two disk image drivers, which publish the file in different ways
+        if let url = diskImageProperty("DiskImageURL", of: disk) as? String {
+            return URL(string: url)
+        } else if let path = diskImageProperty("image-path", of: disk) as? Data {
+            return URL(filePath: String(decoding: path, as: UTF8.self))
+        } else {
+            return nil
         }
-        
-        return files.filter({ $0.lowercased().firstMatch(of: regex) != nil }).map({ downloadsDir.appending(path: $0) })
     }
 }
