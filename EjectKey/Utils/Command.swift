@@ -15,18 +15,18 @@ class Command {
         process?.launchPath = command
         process?.arguments = arguments
     }
-
+    
     func run() -> String? {
         let pipe = Pipe()
         process?.standardOutput = pipe
         process?.standardError = pipe
         process?.launch()
-
+        
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
         let output = String(data: data, encoding: .utf8)
-
+        
         process?.waitUntilExit()
-
+        
         return output
     }
 }

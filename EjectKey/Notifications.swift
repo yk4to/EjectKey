@@ -23,7 +23,7 @@ extension AppModel {
             guard settings.authorizationStatus == .authorized else {
                 return
             }
-
+            
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body
@@ -36,7 +36,10 @@ extension AppModel {
         }
     }
     
-    func alert(alertStyle: NSAlert.Style, messageText: String, informativeText: String, buttonTitle: String, showCancelButton: Bool, hasDestructiveAction: Bool, completionHandler: (() -> Void)?) {
+    func alert(
+        alertStyle: NSAlert.Style, messageText: String, informativeText: String, buttonTitle: String, showCancelButton: Bool, hasDestructiveAction: Bool,
+        completionHandler: (() -> Void)?
+    ) {
         let alert = NSAlert()
         alert.alertStyle = alertStyle
         alert.messageText = messageText

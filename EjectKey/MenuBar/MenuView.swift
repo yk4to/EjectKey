@@ -48,7 +48,7 @@ struct MenuView: View {
                 }
                 .hidden(!settings.showEjectAllVolumesInDiskButtons || unit.volumes.count <= 1)
                 
-                ForEach(unit.volumes.sorted(by: {$0.bsdName < $1.bsdName}), id: \.id) { volume in
+                ForEach(unit.volumes.sorted(by: { $0.bsdName < $1.bsdName }), id: \.id) { volume in
                     if settings.showActionMenu {
                         Menu {
                             Button(String(localized: .eject)) {

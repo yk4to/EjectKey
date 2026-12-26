@@ -15,7 +15,7 @@ struct EjectKeyApp: App {
     @StateObject var updaterViewModel = UpdaterViewModel()
     
     var body: some Scene {
-
+        
         MenuBarExtra {
             MenuView(model: model)
                 .environmentObject(updaterViewModel)

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct Hidden: ViewModifier {
     let hidden: Bool
-
+    
     func body(content: Content) -> some View {
         VStack {
             if !hidden {

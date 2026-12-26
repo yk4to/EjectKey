@@ -15,7 +15,7 @@ struct NotificationsView: View {
     
     var body: some View {
         SettingsForm {
-            if ( settings.sendWhenVolumeIsConnected || settings.sendWhenVolumeIsEjected ) && !isAuthed {
+            if (settings.sendWhenVolumeIsConnected || settings.sendWhenVolumeIsEjected) && !isAuthed {
                 Section {
                     HStack {
                         Label(String(localized: .notificationsAreNotAllowed), systemImage: "exclamationmark.triangle")
