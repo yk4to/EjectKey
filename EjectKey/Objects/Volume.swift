@@ -10,12 +10,12 @@
 // ref: https://github.com/phu54321/Semulov/blob/master/SLListCulprits.m
 // ref: https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverApp/Clover/Disks.swift
 
-import Dispatch
 import Cocoa
+import Dispatch
 import IOKit.kext
 
 class Volume {
-
+    
     private let diskInfo: [NSString: Any]
     let bsdName: String
     let name: String
@@ -43,31 +43,29 @@ class Volume {
         }
         
         guard let session = DASessionCreate(kCFAllocatorDefault),
-              let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, url as CFURL),
-              let diskInfo = DADiskCopyDescription(disk) as? [NSString: Any],
-              let name = diskInfo[kDADiskDescriptionVolumeNameKey] as? String,
-              let bsdName = diskInfo[kDADiskDescriptionMediaBSDNameKey] as? String,
-              let size = diskInfo[kDADiskDescriptionMediaSizeKey] as? Int,
-              let deviceProtocol = diskInfo[kDADiskDescriptionDeviceProtocolKey] as? String,
-              let deviceModel = diskInfo[kDADiskDescriptionDeviceModelKey] as? String,
-              let deviceVendor = diskInfo[kDADiskDescriptionDeviceVendorKey] as? String,
-              let devicePath = diskInfo[kDADiskDescriptionDevicePathKey] as? String,
-              let unitNumber = diskInfo[kDADiskDescriptionMediaBSDUnitKey] as? Int,
-              let idVal = diskInfo[kDADiskDescriptionVolumeUUIDKey]
+            let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, url as CFURL),
+            let diskInfo = DADiskCopyDescription(disk) as? [NSString: Any],
+            let name = diskInfo[kDADiskDescriptionVolumeNameKey] as? String,
+            let bsdName = diskInfo[kDADiskDescriptionMediaBSDNameKey] as? String,
+            let size = diskInfo[kDADiskDescriptionMediaSizeKey] as? Int,
+            let deviceProtocol = diskInfo[kDADiskDescriptionDeviceProtocolKey] as? String,
+            let deviceModel = diskInfo[kDADiskDescriptionDeviceModelKey] as? String,
+            let deviceVendor = diskInfo[kDADiskDescriptionDeviceVendorKey] as? String,
+            let devicePath = diskInfo[kDADiskDescriptionDevicePathKey] as? String,
+            let unitNumber = diskInfo[kDADiskDescriptionMediaBSDUnitKey] as? Int,
+            let idVal = diskInfo[kDADiskDescriptionVolumeUUIDKey]
         else {
             return nil
         }
         
-        // swiftlint:disable force_cast
         let uuid = idVal as! CFUUID
-        // swiftlint:enable force_cast
         guard let cfID = CFUUIDCreateString(kCFAllocatorDefault, uuid) else {
             return nil
         }
         let id = cfID as String
-
+        
         let type = resourceValues.volumeLocalizedFormatDescription ?? ""
-
+        
         self.diskInfo = diskInfo
         self.bsdName = bsdName
         self.name = name
@@ -97,9 +95,9 @@ class Volume {
             let fileManager = FileManager.default
             let options: FileManager.UnmountOptions = [
                 unmountAndEject ? .allPartitionsAndEjectDisk : [],
-                withoutUI ? .withoutUI: []
+                withoutUI ? .withoutUI : [],
             ]
-            
+
             fileManager.unmountVolume(at: self.url, options: options, completionHandler: completionHandler)
         }
     }
@@ -112,20 +110,20 @@ class Volume {
         }
         
         if let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary,
-              let iconName = iconDict.object(forKey: kIOBundleResourceFileKey ) as? NSString {
-            // swiftlint:disable force_cast
+            let iconName = iconDict.object(forKey: kIOBundleResourceFileKey) as? NSString
+        {
             let identifier = iconDict.object(forKey: kCFBundleIdentifierKey as String) as! CFString
-            // swiftlint:enable force_cast
-
+            
             let bundleUrl = Unmanaged.takeRetainedValue(KextManagerCreateURLForBundleIdentifier(kCFAllocatorDefault, identifier))() as URL
             if let bundle = Bundle(url: bundleUrl),
-               let iconPath = bundle.path(forResource: iconName.deletingPathExtension, ofType: iconName.pathExtension) {
+                let iconPath = bundle.path(forResource: iconName.deletingPathExtension, ofType: iconName.pathExtension)
+            {
                 return iconPath
             }
         }
         return nil
     }
-
+    
     func getCulpritApps() -> [NSRunningApplication] {
         let volumePath = url.path(percentEncoded: false)
         let command = Command("/usr/sbin/lsof", ["-Fn", "+D", volumePath])

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ExperimentalView: View {
     @Bindable private var settings = AppSettings.shared
-
+    
     var body: some View {
         SettingsForm {
             Section {

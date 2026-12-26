@@ -5,8 +5,8 @@
 //  Created by Yuta Kato on 2022/08/08.
 //
 
-import SwiftUI
 import KeyboardShortcuts
+import SwiftUI
 
 struct ShortcutsView: View {
     var body: some View {

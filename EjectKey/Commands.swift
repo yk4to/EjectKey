@@ -76,14 +76,14 @@ extension AppModel {
     }
     
     func ejectAll() {
-        allVolumes.forEach {
-            eject($0)
+        for volume in allVolumes {
+            eject(volume)
         }
     }
     
     func ejectAllVolumeInDisk(_ unit: Unit) {
-        unit.volumes.forEach {
-            eject($0)
+        for volume in unit.volumes {
+            eject(volume)
         }
     }
     
@@ -112,7 +112,9 @@ extension AppModel {
                 DispatchQueue.main.async {
                     self.sendNotification(
                         title: String(localized: .volumeConnected),
-                        body: volume.isVirtual ? String(localized: .volIsAVirtualInterface(volumeName: volume.name)) : String(localized: .volIsAPhysicalDevice(volumeName: volume.name)),
+                        body: volume.isVirtual
+                            ? String(localized: .volIsAVirtualInterface(volumeName: volume.name))
+                            : String(localized: .volIsAPhysicalDevice(volumeName: volume.name)),
                         sound: .default,
                         identifier: UUID().uuidString
                     )
@@ -151,7 +153,7 @@ extension AppModel {
                 guard let regex = try? Regex("\(fixedVolumeName).*\\.dmg$") else {
                     return
                 }
-                let dmgFileNames = files.filter({$0.lowercased().firstMatch(of: regex)?.0 != nil})
+                let dmgFileNames = files.filter({ $0.lowercased().firstMatch(of: regex)?.0 != nil })
                 if dmgFileNames.isEmpty {
                     return
                 }

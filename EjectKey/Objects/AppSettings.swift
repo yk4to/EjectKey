@@ -23,7 +23,7 @@ final class AppSettings {
             "showEjectAllVolumesInDiskButtons": true,
             "sendWhenVolumeIsConnected": true,
             "sendWhenVolumeIsEjected": true,
-            "doNotSendNotificationsAboutVirtualVolumes": true
+            "doNotSendNotificationsAboutVirtualVolumes": true,
         ])
     }
     

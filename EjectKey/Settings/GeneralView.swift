@@ -5,8 +5,8 @@
 //  Created by Yuta Kato on 2022/08/07.
 //
 
-import SwiftUI
 import ServiceManagement
+import SwiftUI
 
 struct GeneralView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
@@ -14,7 +14,7 @@ struct GeneralView: View {
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
     
     @Bindable private var settings = AppSettings.shared
-
+    
     var body: some View {
         SettingsForm {
             Section {
