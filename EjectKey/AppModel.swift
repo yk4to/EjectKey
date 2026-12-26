@@ -2,7 +2,7 @@
 //  Appswift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/11/02.
+//  Created by Yuta Kato on 2022/11/02.
 //
 
 import Defaults
@@ -13,12 +13,7 @@ final class AppModel: ObservableObject {
     @Published var allVolumes: [Volume] = []
     @Published var units: [Unit] = []
     
-    // Workaround for switching tabs of Settings View programmatically
-    @Published var settingsTabSelection: SettingsPage.Name = .general
-
     let userNotificationCenter = UNUserNotificationCenter.current()
-    
-    var touchBarItem: NSCustomTouchBarItem?
     
     init() {
         // For debug
@@ -32,9 +27,7 @@ final class AppModel: ObservableObject {
         }
         
         setVolumeObservers()
-        setTouchBarObservers()
         setShortcutObservers()
         setUnitsAndVolumes()
-        setupTouchBar()
     }
 }

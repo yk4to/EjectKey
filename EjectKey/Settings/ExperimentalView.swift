@@ -2,7 +2,7 @@
 //  ExperimentalView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2023/01/02.
+//  Created by Yuta Kato on 2023/01/02.
 //
 
 import SwiftUI
@@ -15,14 +15,14 @@ struct ExperimentalView: View {
     var body: some View {
         SettingsForm {
             Section {
-                Label(L10n.experimentalNote, systemSymbol: .exclamationmarkCircle)
+                Label(String(localized: .experimentalNote), systemSymbol: .exclamationmarkCircle)
                     .foregroundColor(.secondary)
             }
             Section {
-                Toggle(L10n.showQuitDialogWhenEjectionFails, isOn: $showQuitDialogWhenEjectionFails)
+                Toggle(String(localized: .showQuitDialogWhenEjectionFails), isOn: $showQuitDialogWhenEjectionFails)
             }
             Section {
-                Toggle(L10n.showMoveToTrashDialog, isOn: $showMoveToTrashDialog)
+                Toggle(String(localized: .showMoveToTrashDialog), isOn: $showMoveToTrashDialog)
             }
         }
     }

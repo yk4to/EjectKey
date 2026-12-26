@@ -2,7 +2,7 @@
 
 ## Feature requests and bugs
 
-If you find any problems or have an idea for a new feature, please let us know in [Issues](https://github.com/fus1ondev/EjectKey/issues).
+If you find any problems or have an idea for a new feature, please let us know in [Issues](https://github.com/yk4to/EjectKey/issues).
 
 Before posting a new issue, Don't forget to check if the same one already exists.
 
@@ -12,9 +12,9 @@ Any pull requests are also welcome.
 
 Currently, English and Japanese localizations are offered.
 
-If you can help us improve translations or support new languages, please post [an issue](https://github.com/fus1ondev/EjectKey/issues) or [a pull request](https://github.com/fus1ondev/EjectKey/pulls).
+If you can help us improve translations or support new languages, please post [an issue](https://github.com/yk4to/EjectKey/issues) or [a pull request](https://github.com/yk4to/EjectKey/pulls).
 
-[Localization Editor](https://github.com/igorkulman/iOSLocalizationEditor) is recommended for editing `Localizable.strings`.
+Open `EjectKey/Localizable.xcstrings` in Xcode to edit translations or add a language.
 
 ## Coding Style
 

@@ -2,7 +2,7 @@
 //  Notifications.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/08/07.
+//  Created by Yuta Kato on 2022/08/07.
 //
 
 import Cocoa
@@ -44,7 +44,7 @@ extension AppModel {
         alert.informativeText = informativeText
         alert.addButton(withTitle: buttonTitle)
         if showCancelButton {
-            alert.addButton(withTitle: L10n.cancel)
+            alert.addButton(withTitle: String(localized: .cancel))
         }
         alert.buttons.first?.hasDestructiveAction = hasDestructiveAction
         let response = alert.runModal()

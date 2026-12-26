@@ -2,11 +2,10 @@
 //  AboutView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/11/03.
+//  Created by Yuta Kato on 2022/11/03.
 //
 
 import SwiftUI
-import DependencyList
 
 struct AboutView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
@@ -21,37 +20,38 @@ struct AboutView: View {
                     .resizable()
                     .frame(width: 110, height: 110)
                 VStack(alignment: .leading) {
-                    Text("EjectKey")
+                    Text(verbatim: "EjectKey")
                         .font(.largeTitle)
                     Spacer()
                         .frame(height: 0.4)
-                    Text("\(L10n.version) \(version ?? "unknown") (\(build ?? "unknown"))")
+                    Text(verbatim: "\(String(localized: .version)) \(version ?? "unknown") (\(build ?? "unknown"))")
                         .foregroundColor(Color.secondary)
                         .textSelection(.enabled)
                     Spacer()
                         .frame(height: 10)
-                    Text("© 2022 fus1ondev. All rights reserved.")
+                    Text(verbatim: "© 2022 Yuta Kato. All rights reserved.")
                         .foregroundColor(Color.secondary)
                         .font(.callout)
                     Spacer()
                         .frame(height: 4)
-                    Text(L10n.acknowledgments)
+                    Text(.acknowledgments)
                         .foregroundColor(Color.secondary)
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack {
-                        Button("GitHub") {
-                            if let url = URL(string: "https://github.com/fus1ondev/EjectKey") {
+                        Button {
+                            if let url = URL(string: "https://github.com/yk4to/EjectKey") {
+                                NSWorkspace.shared.open(url)
+                            }
+                        } label: {
+                            Text(verbatim: "GitHub")
+                        }
+                        Button(String(localized: .license)) {
+                            if let url = Bundle.main.url(forResource: "Acknowledgements", withExtension: "txt") {
                                 NSWorkspace.shared.open(url)
                             }
                         }
-                        Button(L10n.license) {
-                            let window = DependencyListWindow()
-                            let licensesWindowColtroller = NSWindowController(window: window)
-                            licensesWindowColtroller.showWindow(nil)
-                            window.center()
-                        }
-                        Button(L10n.checkForUpdates, action: updaterViewModel.checkForUpdates)
+                        Button(String(localized: .checkForUpdates), action: updaterViewModel.checkForUpdates)
                             .disabled(!updaterViewModel.canCheckForUpdates)
                     }
                 }

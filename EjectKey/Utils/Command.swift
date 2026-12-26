@@ -2,7 +2,7 @@
 //  Command.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2023/07/23.
+//  Created by Yuta Kato on 2023/07/23.
 //
 
 import Foundation

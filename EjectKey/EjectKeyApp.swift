@@ -2,7 +2,7 @@
 //  EjectKeyApp.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/08/06.
+//  Created by Yuta Kato on 2022/08/06.
 //
 
 import SwiftUI
@@ -29,7 +29,7 @@ struct EjectKeyApp: App {
             }
         }
         Settings {
-            SettingsView(model: model)
+            SettingsView()
                 .environmentObject(updaterViewModel)
         }
     }

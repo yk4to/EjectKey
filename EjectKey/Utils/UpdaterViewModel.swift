@@ -2,7 +2,7 @@
 //  UpdaterViewModel.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2023/01/02.
+//  Created by Yuta Kato on 2023/01/02.
 //
 
 // ref: https://sparkle-project.org/documentation/programmatic-setup/
@@ -22,6 +22,7 @@ final class UpdaterViewModel: ObservableObject {
             return updaterController.updater.automaticallyChecksForUpdates
         }
         set(newValue) {
+            objectWillChange.send()
             updaterController.updater.automaticallyChecksForUpdates = newValue
         }
     }

@@ -2,7 +2,7 @@
 //  GeneralView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/08/07.
+//  Created by Yuta Kato on 2022/08/07.
 //
 
 import SwiftUI
@@ -11,7 +11,6 @@ import Defaults
 
 struct GeneralView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
-    @State private var automaticallyChecksForUpdates = true
     
     @Default(.showNumberOfConnectedVolumes) var showNumberOfConnectedVolumes
 
@@ -19,29 +18,23 @@ struct GeneralView: View {
         SettingsForm {
             Section {
                 LaunchAtLogin.Toggle {
-                    Text(L10n.launchAtLogin)
+                    Text(.launchAtLogin)
                 }
             }
             Section {
-                Toggle(L10n.checkForUpdatesAutomatically, isOn: $automaticallyChecksForUpdates)
-                    .onChange(of: automaticallyChecksForUpdates) { newValue in
-                        updaterViewModel.automaticallyChecksForUpdates = newValue
-                    }
-                    .onAppear {
-                        automaticallyChecksForUpdates = updaterViewModel.automaticallyChecksForUpdates
-                    }
+                Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $updaterViewModel.automaticallyChecksForUpdates)
             }
             Section {
-                Defaults.Toggle(L10n.showNumberOfConnectedVolumes, key: .showNumberOfConnectedVolumes)
-                Defaults.Toggle(L10n.doNotDisplayNumbersWhenNothingIsConnected, key: .doNotDisplayNumbersWhenNothingIsConnected)
+                Defaults.Toggle(String(localized: .showNumberOfConnectedVolumes), key: .showNumberOfConnectedVolumes)
+                Defaults.Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), key: .doNotDisplayNumbersWhenNothingIsConnected)
                     .disabled(!showNumberOfConnectedVolumes)
                     .foregroundColor(showNumberOfConnectedVolumes ? .primary : .secondary)
             }
             Section {
-                Defaults.Toggle(L10n.showEjectAllVolumesButton, key: .showEjectAllVolumesButton)
-                Defaults.Toggle(L10n.showEjectAllVolumesInDiskButtons, key: .showEjectAllVolumesInDiskButtons)
-                Defaults.Toggle(L10n.showActionMenu, key: .showActionMenu)
-                Defaults.Toggle(L10n.showDetailedInformation, key: .showDetailedInformation)
+                Defaults.Toggle(String(localized: .showEjectAllVolumesButton), key: .showEjectAllVolumesButton)
+                Defaults.Toggle(String(localized: .showEjectAllVolumesInDiskButtons), key: .showEjectAllVolumesInDiskButtons)
+                Defaults.Toggle(String(localized: .showActionMenu), key: .showActionMenu)
+                Defaults.Toggle(String(localized: .showDetailedInformation), key: .showDetailedInformation)
             }
         }
     }

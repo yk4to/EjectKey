@@ -2,7 +2,7 @@
 //  ShortcutsView.swift
 //  EjectKey
 //
-//  Created by fus1ondev on 2022/08/08.
+//  Created by Yuta Kato on 2022/08/08.
 //
 
 import SwiftUI
@@ -11,7 +11,11 @@ import KeyboardShortcuts
 struct ShortcutsView: View {
     var body: some View {
         SettingsForm {
-            KeyboardShortcuts.Recorder(L10n.ejectAllVolumes, name: .ejectAllVolumes)
+            HStack {
+                Text(.ejectAllVolumes)
+                Spacer()
+                KeyboardShortcuts.Recorder(for: .ejectAllVolumes)
+            }
         }
     }
 }
