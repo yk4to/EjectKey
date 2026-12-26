@@ -15,49 +15,81 @@ extension AppModel {
         }
         let isLastVolume = unit.volumes.count == 1
         
+        eject([volume], ejectsDisk: isLastVolume)
+    }
+    
+    func ejectAll() {
+        for unit in units {
+            ejectAllVolumeInDisk(unit)
+        }
+    }
+    
+    func ejectAllVolumeInDisk(_ unit: Unit) {
+        eject(unit.volumes, ejectsDisk: true)
+    }
+    
+    // Ejecting the disk through one of its volumes also unmounts the others
+    private func eject(_ volumes: [Volume], ejectsDisk: Bool) {
+        guard let volume = volumes.first else {
+            return
+        }
+        
         Task {
             do {
-                try await volume.unmount(unmountAndEject: isLastVolume, withoutUI: false)
-                await notifyEjected(volume)
+                try await volume.unmount(unmountAndEject: ejectsDisk, withoutUI: false)
+                await notifyEjected(volumes, diskWasEjected: ejectsDisk)
             } catch {
-                await notifyEjectionFailed(volume, error: error)
-                await showQuitDialog(for: volume)
+                await notifyEjectionFailed(volumes, error: error)
+                await showQuitDialog(for: volumes)
             }
         }
     }
     
-    private func notifyEjected(_ volume: Volume) async {
+    private func notifyEjected(_ volumes: [Volume], diskWasEjected: Bool) async {
         if !AppSettings.shared.sendWhenVolumeIsEjected {
             return
         }
         
+        let body: String
+        if volumes.contains(where: \.isVirtual) {
+            body = String(localized: .thisVolumeIsAVirtualInterface)
+        } else if diskWasEjected {
+            body = String(localized: .safelyRemoved)
+        } else {
+            body = String(localized: .otherVolumesAreStillConnected)
+        }
+        
         await sendNotification(
-            title: String(localized: .volWasSuccessfullyEjected(volumeName: volume.name)),
-            body: volume.isVirtual ? String(localized: .thisVolumeIsAVirtualInterface) : String(localized: .safelyRemoved),
+            title: String(localized: .volWasSuccessfullyEjected(volumeName: names(of: volumes))),
+            body: body,
             sound: .default,
             identifier: UUID().uuidString
         )
     }
     
-    private func notifyEjectionFailed(_ volume: Volume, error: Error) async {
+    private func notifyEjectionFailed(_ volumes: [Volume], error: Error) async {
         if !AppSettings.shared.sendWhenVolumeIsEjected {
             return
         }
         
         await sendNotification(
-            title: String(localized: .failedToEjectVol(volumeName: volume.name)),
+            title: String(localized: .failedToEjectVol(volumeName: names(of: volumes))),
             body: error.localizedDescription,
             sound: .defaultCritical,
             identifier: UUID().uuidString
         )
     }
     
-    private func showQuitDialog(for volume: Volume) async {
+    private func showQuitDialog(for volumes: [Volume]) async {
         if !AppSettings.shared.showQuitDialogWhenEjectionFails {
             return
         }
         
-        let culpritApps = await volume.getCulpritApps()
+        var culpritApps: [NSRunningApplication] = []
+        for volume in volumes {
+            culpritApps += await volume.getCulpritApps()
+        }
+        culpritApps = culpritApps.unique
         
         if culpritApps.isEmpty {
             return
@@ -69,7 +101,7 @@ extension AppModel {
         
         alert(
             alertStyle: .warning,
-            messageText: String(localized: .theFollowingApplicationsAreUsingVol(volumeName: volume.name)),
+            messageText: String(localized: .theFollowingApplicationsAreUsingVol(volumeName: names(of: volumes))),
             informativeText: infoText,
             buttonTitle: String(localized: .quit),
             showCancelButton: true,
@@ -79,16 +111,8 @@ extension AppModel {
         }
     }
     
-    func ejectAll() {
-        for volume in allVolumes {
-            eject(volume)
-        }
-    }
-    
-    func ejectAllVolumeInDisk(_ unit: Unit) {
-        for volume in unit.volumes {
-            eject(volume)
-        }
+    private func names(of volumes: [Volume]) -> String {
+        volumes.map(\.name).joined(separator: ", ")
     }
     
     func setUnitsAndVolumes() {
