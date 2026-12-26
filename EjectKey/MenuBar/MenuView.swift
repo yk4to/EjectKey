@@ -64,23 +64,13 @@ struct MenuView: View {
                                 Text(verbatim: "ID: \(volume.bsdName)")
                             }
                         } label: {
-                            if let icon = volume.icon {
-                                Image(nsImage: icon)
-                            } else {
-                                Image(systemName: "externaldrive")
-                            }
-                            Text(volume.name)
+                            label(for: volume)
                         }
                     } else {
                         Button {
                             model.eject(volume)
                         } label: {
-                            if let icon = volume.icon {
-                                Image(nsImage: icon)
-                            } else {
-                                Image(systemName: "externaldrive")
-                            }
-                            Text(volume.name)
+                            label(for: volume)
                         }
                     }
                 }
@@ -99,6 +89,20 @@ struct MenuView: View {
             quitApp()
         }
         .keyboardShortcut("Q")
+    }
+    
+    private func label(for volume: Volume) -> some View {
+        Label {
+            Text(volume.name)
+        } icon: {
+            if let icon = volume.icon {
+                Image(nsImage: icon)
+            } else {
+                Image(systemName: "externaldrive")
+            }
+        }
+        // macOS 27 hides images in menus by default
+        .labelStyle(.titleAndIcon)
     }
     
     private func showSettings() {
