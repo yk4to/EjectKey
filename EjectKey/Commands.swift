@@ -88,7 +88,7 @@ extension AppModel {
     }
     
     func setUnitsAndVolumes() {
-        let mountedVolumeURLs = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: [])
+        let mountedVolumeURLs = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: .skipHiddenVolumes)
         allVolumes = mountedVolumeURLs?.compactMap(Volume.init) ?? []
         
         let devicePaths = allVolumes.map(\.devicePath).unique
