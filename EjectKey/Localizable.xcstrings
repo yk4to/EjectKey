@@ -52,40 +52,6 @@
         }
       }
     },
-    "act_as_media_eject_key" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Act as Media Eject Key"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "メディアイジェクトキーとして振る舞う"
-          }
-        }
-      }
-    },
-    "action_when_button_is_pressed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Action when button is pressed"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ボタンを押した時の動作"
-          }
-        }
-      }
-    },
     "cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -201,23 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ディスク%(numbers)@"
-          }
-        }
-      }
-    },
-    "display_only_when_external_volume_is_connected" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Display only when external volume is connected"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外部ボリュームが接続されている時だけ表示する"
           }
         }
       }
@@ -647,23 +596,6 @@
         }
       }
     },
-    "show_control_strip_button" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show eject button on Control Strip"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Control Stripにボタンを表示"
-          }
-        }
-      }
-    },
     "show_detailed_information" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -847,23 +779,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このボリュームは仮想インターフェースです。"
-          }
-        }
-      }
-    },
-    "touch_bar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touch Bar"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touch Bar"
           }
         }
       }

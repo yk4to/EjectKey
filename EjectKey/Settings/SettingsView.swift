@@ -29,7 +29,6 @@ struct SettingsPage: Hashable, Identifiable {
         case general
         case shortcuts
         case notifications
-        case touchbar
         case experimental
         case about
     }
@@ -42,7 +41,6 @@ struct SettingsView: View {
         .init(.general, baseColor: .gray, icon: .gear),
         .init(.shortcuts, baseColor: .blue, icon: .command),
         .init(.notifications, baseColor: .red, icon: .bellBadgeFill),
-        .init(.touchbar, baseColor: .blue, icon: .rectangleAndHandPointUpLeft),
         .init(.experimental, baseColor: .cyan, icon: .sparkles),
         .init(.about, baseColor: .gray, icon: .infoCircle)
     ]
@@ -55,8 +53,6 @@ struct SettingsView: View {
             return String(localized: .shortcuts)
         case .notifications:
             return String(localized: .notifications)
-        case .touchbar:
-            return String(localized: .touchBar)
         case .experimental:
             return String(localized: .experimental)
         case .about:
@@ -103,8 +99,6 @@ struct SettingsView: View {
                     ShortcutsView()
                 case .notifications:
                     NotificationsView()
-                case .touchbar:
-                    TouchBarView()
                 case .experimental:
                     ExperimentalView()
                 case .about:
