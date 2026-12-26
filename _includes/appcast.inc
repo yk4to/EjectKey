@@ -11,13 +11,19 @@
                         <title>{{ release.name }}</title>
                         <description><![CDATA[{{ release.body | markdownify }}]]></description>
                         <pubDate>{{ release.published_at | date_to_rfc822 }}</pubDate>
-                        {% assign asset = release.assets[1] %}
+                        {% assign asset = release.assets | where: "content_type", "application/zip" | first %}
                         {% assign signature = release.body | sparkle_signature %}
 
                         {% assign build_nums = release.tag_name | replace_first:'v','' | replace_first:'b',',' | split:',' %}
                         {% if build_nums.size == 2 %}
                             {% assign version_number = build_nums[0] %}
                             {% assign build_number = build_nums[1] %}
+
+                            {% if build_number == "107" %}
+                                <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+                            {% else %}
+                                <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+                            {% endif %}
 
                             <enclosure
                                 url="{{ asset.browser_download_url }}"
