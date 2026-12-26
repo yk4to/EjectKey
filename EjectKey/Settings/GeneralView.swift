@@ -11,7 +11,6 @@ import Defaults
 
 struct GeneralView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
-    @State private var automaticallyChecksForUpdates = true
     
     @Default(.showNumberOfConnectedVolumes) var showNumberOfConnectedVolumes
 
@@ -23,13 +22,7 @@ struct GeneralView: View {
                 }
             }
             Section {
-                Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $automaticallyChecksForUpdates)
-                    .onChange(of: automaticallyChecksForUpdates) { _, newValue in
-                        updaterViewModel.automaticallyChecksForUpdates = newValue
-                    }
-                    .onAppear {
-                        automaticallyChecksForUpdates = updaterViewModel.automaticallyChecksForUpdates
-                    }
+                Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $updaterViewModel.automaticallyChecksForUpdates)
             }
             Section {
                 Defaults.Toggle(String(localized: .showNumberOfConnectedVolumes), key: .showNumberOfConnectedVolumes)

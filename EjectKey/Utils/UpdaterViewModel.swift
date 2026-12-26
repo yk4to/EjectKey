@@ -22,6 +22,7 @@ final class UpdaterViewModel: ObservableObject {
             return updaterController.updater.automaticallyChecksForUpdates
         }
         set(newValue) {
+            objectWillChange.send()
             updaterController.updater.automaticallyChecksForUpdates = newValue
         }
     }
