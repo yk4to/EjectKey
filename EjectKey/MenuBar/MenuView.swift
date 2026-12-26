@@ -112,7 +112,7 @@ struct MenuView: View {
     }
     
     private func showAbout() {
-        model.settingsTabSelection = .about
+        Defaults[.selectedSettingsPage] = .about
         showSettings()
     }
     

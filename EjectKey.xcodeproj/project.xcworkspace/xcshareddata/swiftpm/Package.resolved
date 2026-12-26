@@ -53,15 +53,6 @@
         "revision" : "b1090ecd269dddd96bda0df24ca3f1aa78f33578",
         "version" : "0.52.4"
       }
-    },
-    {
-      "identity" : "swiftui-introspect",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/siteline/SwiftUI-Introspect.git",
-      "state" : {
-        "revision" : "5b3f3996c7a2a84d5f4ba0e03cd7d584154778f2",
-        "version" : "0.3.1"
-      }
     }
   ],
   "version" : 2

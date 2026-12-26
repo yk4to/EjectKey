@@ -6,47 +6,18 @@
 //
 
 import SwiftUI
+import Defaults
 import SFSafeSymbols
 
-struct SettingsPage: Hashable, Identifiable {
-    internal init(
-        _ name: Name,
-        baseColor: Color? = nil,
-        icon: SFSymbol
-    ) {
-        self.name = name
-        self.baseColor = baseColor ?? .blue
-        self.icon = icon
-    }
-
-    var id: String { name.rawValue }
-
-    let name: Name
-    let baseColor: Color
-    let icon: SFSymbol
-
-    enum Name: String {
-        case general
-        case shortcuts
-        case notifications
-        case experimental
-        case about
-    }
-}
-
-struct SettingsView: View {
-    @ObservedObject var model: AppModel
+enum SettingsPage: String, CaseIterable, Defaults.Serializable {
+    case general
+    case shortcuts
+    case notifications
+    case experimental
+    case about
     
-    let settingsPages: [SettingsPage] = [
-        .init(.general, baseColor: .gray, icon: .gear),
-        .init(.shortcuts, baseColor: .blue, icon: .command),
-        .init(.notifications, baseColor: .red, icon: .bellBadgeFill),
-        .init(.experimental, baseColor: .cyan, icon: .sparkles),
-        .init(.about, baseColor: .gray, icon: .infoCircle)
-    ]
-    
-    private func getDisplayName(_ name: SettingsPage.Name) -> String {
-        switch name {
+    var title: String {
+        switch self {
         case .general:
             return String(localized: .general)
         case .shortcuts:
@@ -60,63 +31,80 @@ struct SettingsView: View {
         }
     }
     
-    var body: some View {
-        
-        NavigationSplitView {
-            List(selection: $model.settingsTabSelection) {
-                ForEach(settingsPages) { page in
-                    Label {
-                        Text(getDisplayName(page.name))
-                            .padding(.leading, 2)
-                    } icon: {
-                        Image(systemSymbol: page.icon)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .shadow(color: Color(NSColor.black).opacity(0.25), radius: 0.5, y: 0.5)
-                        .padding(2.5)
-                        .foregroundColor(.white)
-                        .frame(width: 20, height: 20)
-                        .background(
-                            RoundedRectangle(
-                                cornerRadius: 5,
-                                style: .continuous
-                            )
-                            .fill(page.baseColor.gradient)
-                            .shadow(color: Color(NSColor.black).opacity(0.25), radius: 0.5, y: 0.5)
-                        )
-                    }
-                    .tag(page.name)
-                }
-            }
-            .listStyle(.sidebar)
-            .navigationSplitViewColumnWidth(215)
-            .toolbar(removing: .sidebarToggle)
-        } detail: {
-            Group {
-                switch model.settingsTabSelection {
-                case .general:
-                    GeneralView()
-                case .shortcuts:
-                    ShortcutsView()
-                case .notifications:
-                    NotificationsView()
-                case .experimental:
-                    ExperimentalView()
-                case .about:
-                    AboutView()
-                }
-            }
-            .navigationSplitViewColumnWidth(500)
+    var icon: SFSymbol {
+        switch self {
+        case .general:
+            return .gearshape
+        case .shortcuts:
+            return .command
+        case .notifications:
+            return .bell
+        case .experimental:
+            return .sparkles
+        case .about:
+            return .infoCircle
         }
-        .navigationTitle(getDisplayName(model.settingsTabSelection))
-        .toolbarBackground(.hidden, for: .windowToolbar)
-        .frame(minHeight: 418)
-        .fixedSize(horizontal: true, vertical: false)
+    }
+}
+
+struct SettingsView: View {
+    @Default(.selectedSettingsPage) var selectedSettingsPage
+    
+    @Environment(\.dismiss) var dismiss
+    
+    var body: some View {
+        NavigationSplitView {
+            List(SettingsPage.allCases, id: \.self, selection: $selectedSettingsPage) { page in
+                Label(page.title, systemSymbol: page.icon)
+            }
+            .toolbar(removing: .sidebarToggle)
+            .navigationSplitViewColumnWidth(190)
+        } detail: {
+            content(of: selectedSettingsPage)
+                .navigationTitle(selectedSettingsPage.title)
+                .toolbar {
+                    // The toolbar gets its full height only when it has an item
+                    if #available(macOS 26, *) {
+                        ToolbarSpacer(.flexible)
+                    } else {
+                        ToolbarItem { Spacer() }
+                    }
+                }
+        }
+        .frame(width: 690, height: 390)
+        .background(UnifiedToolbarStyle())
+        .background {
+            // The Settings scene does not close with Escape by default
+            Button {
+                dismiss()
+            } label: {
+                Text(verbatim: "")
+            }
+            .keyboardShortcut(.cancelAction)
+            .opacity(0)
+            .accessibilityHidden(true)
+        }
+    }
+    
+    @ViewBuilder
+    private func content(of page: SettingsPage) -> some View {
+        switch page {
+        case .general:
+            GeneralView()
+        case .shortcuts:
+            ShortcutsView()
+        case .notifications:
+            NotificationsView()
+        case .experimental:
+            ExperimentalView()
+        case .about:
+            AboutView()
+        }
     }
 }
 
 struct SettingsView_Previews: PreviewProvider {
     static var previews: some View {
-        SettingsView(model: AppModel())
+        SettingsView()
     }
 }
