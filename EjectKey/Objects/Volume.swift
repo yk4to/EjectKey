@@ -25,7 +25,6 @@ nonisolated struct Volume: Sendable {
     let devicePath: String
     let type: String
     let unitNumber: Int
-    let id: String
     let isVirtual: Bool
     let isDiskImage: Bool
     let diskImageURL: URL?
@@ -54,17 +53,10 @@ nonisolated struct Volume: Sendable {
             let deviceModel = diskInfo[kDADiskDescriptionDeviceModelKey] as? String,
             let deviceVendor = diskInfo[kDADiskDescriptionDeviceVendorKey] as? String,
             let devicePath = diskInfo[kDADiskDescriptionDevicePathKey] as? String,
-            let unitNumber = diskInfo[kDADiskDescriptionMediaBSDUnitKey] as? Int,
-            let idVal = diskInfo[kDADiskDescriptionVolumeUUIDKey]
+            let unitNumber = diskInfo[kDADiskDescriptionMediaBSDUnitKey] as? Int
         else {
             return nil
         }
-        
-        let uuid = idVal as! CFUUID
-        guard let cfID = CFUUIDCreateString(kCFAllocatorDefault, uuid) else {
-            return nil
-        }
-        let id = cfID as String
         
         let type = resourceValues.volumeLocalizedFormatDescription ?? ""
         
@@ -78,7 +70,6 @@ nonisolated struct Volume: Sendable {
         self.devicePath = devicePath
         self.type = type
         self.unitNumber = unitNumber
-        self.id = id
         self.isVirtual = deviceProtocol == "Virtual Interface"
         self.isDiskImage = self.isVirtual && deviceVendor == "Apple" && deviceModel == "Disk Image"
         self.diskImageURL = self.isDiskImage ? Self.getDiskImageURL(of: disk) : nil
@@ -87,6 +78,11 @@ nonisolated struct Volume: Sendable {
         let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary
         self.iconBundleIdentifier = iconDict?[kCFBundleIdentifierKey as String] as? String
         self.iconFileName = iconDict?[kIOBundleResourceFileKey] as? String
+    }
+    
+    // Not the UUID, which some file systems lack and copies of a disk image share
+    var id: String {
+        bsdName
     }
     
     var icon: NSImage? {
