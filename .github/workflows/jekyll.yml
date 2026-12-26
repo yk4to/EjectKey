@@ -34,13 +34,12 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
-          ruby-version: '3.2' # Jekyll 4.3.1 does not run on 3.3 or later
+          ruby-version: '3.4'
+          bundler-cache: true
       - name: Build
         env:
           JEKYLL_GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          bundle install
-          bundle exec jekyll build
+        run: bundle exec jekyll build
       - name: Publish
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
