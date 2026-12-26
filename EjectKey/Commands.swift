@@ -85,17 +85,16 @@ extension AppModel {
             return
         }
         
-        var culpritApps: [NSRunningApplication] = []
+        var culpritApps: Set<NSRunningApplication> = []
         for volume in volumes {
-            culpritApps += await volume.getCulpritApps()
+            culpritApps.formUnion(await volume.getCulpritApps())
         }
         // An app can also refuse the ejection without having a file open
         if let pid = (error as NSError).userInfo[NSFileManagerUnmountDissentingProcessIdentifierErrorKey] as? pid_t,
             let app = NSRunningApplication(processIdentifier: pid)
         {
-            culpritApps.append(app)
+            culpritApps.insert(app)
         }
-        culpritApps = culpritApps.unique
         
         if culpritApps.isEmpty {
             return
@@ -103,7 +102,7 @@ extension AppModel {
         
         let infoText = culpritApps.map({ app in
             app.localizedName ?? app.bundleIdentifier ?? String(app.processIdentifier)
-        }).joined(separator: "\n")
+        }).sorted().joined(separator: "\n")
         
         alert(
             alertStyle: .warning,
@@ -125,7 +124,7 @@ extension AppModel {
         let mountedVolumeURLs = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: .skipHiddenVolumes)
         allVolumes = mountedVolumeURLs?.compactMap(Volume.init) ?? []
         
-        let devicePaths = allVolumes.map(\.devicePath).unique
+        let devicePaths = Set(allVolumes.map(\.devicePath))
         units = devicePaths.map({ Unit(devicePath: $0, allVolumes: allVolumes) })
     }
     
@@ -162,7 +161,7 @@ extension AppModel {
         
         // Writable images are skipped because they can hold the user's own data
         let connectedImages = new.compactMap(\.diskImageURL)
-        let dmgFiles = old.filter(\.isDiskImageReadOnly).compactMap(\.diskImageURL).unique.filter({ url in
+        let dmgFiles = Set(old.filter(\.isDiskImageReadOnly).compactMap(\.diskImageURL)).filter({ url in
             !connectedImages.contains(url)
                 && url.pathExtension.lowercased() == "dmg"
                 && FileManager.default.fileExists(atPath: url.path(percentEncoded: false))
@@ -175,7 +174,7 @@ extension AppModel {
             alert(
                 alertStyle: .informational,
                 messageText: String(localized: .foundTheFollowingDmgFiles),
-                informativeText: dmgFiles.map({ ($0.path(percentEncoded: false) as NSString).abbreviatingWithTildeInPath }).joined(separator: "\n"),
+                informativeText: dmgFiles.map({ ($0.path(percentEncoded: false) as NSString).abbreviatingWithTildeInPath }).sorted().joined(separator: "\n"),
                 buttonTitle: String(localized: .moveToTrash),
                 showCancelButton: true,
                 hasDestructiveAction: true
