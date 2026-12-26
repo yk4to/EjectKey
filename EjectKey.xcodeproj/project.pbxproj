@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D6A0C0012EFE000000F80FF1 /* Acknowledgements.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6A0C0022EFE000000F80FF1 /* Acknowledgements.txt */; };
 		D6288AD2289EB5DB00F80FF1 /* EjectKeyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AD1289EB5DB00F80FF1 /* EjectKeyApp.swift */; };
 		D6288AD6289EB5DC00F80FF1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6288AD5289EB5DC00F80FF1 /* Assets.xcassets */; };
 		D6288AD9289EB5DC00F80FF1 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6288AD8289EB5DC00F80FF1 /* Preview Assets.xcassets */; };
@@ -37,7 +38,6 @@
 		D696B78F2912A19D001DD6FE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B78E2912A19D001DD6FE /* AppModel.swift */; };
 		D696B793291367FD001DD6FE /* Hidden.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B792291367FD001DD6FE /* Hidden.swift */; };
 		D696B7962913CD57001DD6FE /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B7952913CD57001DD6FE /* AboutView.swift */; };
-		D6B238CE29601E690049CF72 /* DependencyList in Frameworks */ = {isa = PBXBuildFile; productRef = D6B238CD29601E690049CF72 /* DependencyList */; };
 		D6EDD7F62A5FD752005FFF3F /* Introspect in Frameworks */ = {isa = PBXBuildFile; productRef = D6EDD7F52A5FD752005FFF3F /* Introspect */; };
 		D6EEFE162962BBA2002B64AA /* ExperimentalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6EEFE152962BBA2002B64AA /* ExperimentalView.swift */; };
 		D6EEFE192962C335002B64AA /* Unit.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6EEFE182962C335002B64AA /* Unit.swift */; };
@@ -62,6 +62,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D6A0C0022EFE000000F80FF1 /* Acknowledgements.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Acknowledgements.txt; sourceTree = "<group>"; };
 		D6288AD1289EB5DB00F80FF1 /* EjectKeyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EjectKeyApp.swift; sourceTree = "<group>"; };
 		D6288AD5289EB5DC00F80FF1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6288AD8289EB5DC00F80FF1 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -108,7 +109,6 @@
 				D6EDD7F62A5FD752005FFF3F /* Introspect in Frameworks */,
 				D6288AF4289EC11700F80FF1 /* SFSafeSymbols in Frameworks */,
 				D637A85F2974374C00C6DD7D /* LaunchAtLogin in Frameworks */,
-				D6B238CE29601E690049CF72 /* DependencyList in Frameworks */,
 				D6EF55A92962F714002E36EC /* Sparkle in Frameworks */,
 				D6288B4128A0CB9800F80FF1 /* KeyboardShortcuts in Frameworks */,
 				D6288AEE289EC0E200F80FF1 /* Defaults in Frameworks */,
@@ -144,6 +144,7 @@
 				D6288AD5289EB5DC00F80FF1 /* Assets.xcassets */,
 				D6288ADA289EB5DC00F80FF1 /* EjectKey.entitlements */,
 				D6288AE4289EBD1C00F80FF1 /* Localizable.xcstrings */,
+				D6A0C0022EFE000000F80FF1 /* Acknowledgements.txt */,
 				D6288AD7289EB5DC00F80FF1 /* Preview Content */,
 			);
 			path = EjectKey;
@@ -239,14 +240,12 @@
 			);
 			dependencies = (
 				D68DAFB22979946F009062CB /* PBXTargetDependency */,
-				D6B238D0296020560049CF72 /* PBXTargetDependency */,
 			);
 			name = EjectKey;
 			packageProductDependencies = (
 				D6288AED289EC0E200F80FF1 /* Defaults */,
 				D6288AF3289EC11700F80FF1 /* SFSafeSymbols */,
 				D6288B4028A0CB9800F80FF1 /* KeyboardShortcuts */,
-				D6B238CD29601E690049CF72 /* DependencyList */,
 				D6EF55A82962F714002E36EC /* Sparkle */,
 				D637A85E2974374C00C6DD7D /* LaunchAtLogin */,
 				D6EDD7F52A5FD752005FFF3F /* Introspect */,
@@ -284,7 +283,6 @@
 				D6288AEC289EC0E200F80FF1 /* XCRemoteSwiftPackageReference "Defaults" */,
 				D6288AF2289EC11700F80FF1 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */,
 				D6288B3F28A0CB9800F80FF1 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
-				D6B238CC29601E690049CF72 /* XCRemoteSwiftPackageReference "DependencyList" */,
 				D6EF55A72962F714002E36EC /* XCRemoteSwiftPackageReference "Sparkle" */,
 				D637A85D2974374C00C6DD7D /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
 				D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */,
@@ -306,6 +304,7 @@
 			files = (
 				D6288AD9289EB5DC00F80FF1 /* Preview Assets.xcassets in Resources */,
 				D6288AE2289EBD1C00F80FF1 /* Localizable.xcstrings in Resources */,
+				D6A0C0012EFE000000F80FF1 /* Acknowledgements.txt in Resources */,
 				D6288AD6289EB5DC00F80FF1 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -352,10 +351,6 @@
 		D68DAFB22979946F009062CB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			productRef = D68DAFB12979946F009062CB /* SwiftLint */;
-		};
-		D6B238D0296020560049CF72 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = D6B238CF296020560049CF72 /* PrepareDependencyList */;
 		};
 /* End PBXTargetDependency section */
 
@@ -617,14 +612,6 @@
 				minimumVersion = 0.2.2;
 			};
 		};
-		D6B238CC29601E690049CF72 /* XCRemoteSwiftPackageReference "DependencyList" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Kyome22/DependencyList";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.0.1;
-			};
-		};
 		D6EDD7F42A5FD752005FFF3F /* XCRemoteSwiftPackageReference "SwiftUI-Introspect" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/siteline/SwiftUI-Introspect.git";
@@ -668,16 +655,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */;
 			productName = "plugin:SwiftLint";
-		};
-		D6B238CD29601E690049CF72 /* DependencyList */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D6B238CC29601E690049CF72 /* XCRemoteSwiftPackageReference "DependencyList" */;
-			productName = DependencyList;
-		};
-		D6B238CF296020560049CF72 /* PrepareDependencyList */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D6B238CC29601E690049CF72 /* XCRemoteSwiftPackageReference "DependencyList" */;
-			productName = "plugin:PrepareDependencyList";
 		};
 		D6EDD7F52A5FD752005FFF3F /* Introspect */ = {
 			isa = XCSwiftPackageProductDependency;

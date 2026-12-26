@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import DependencyList
 
 struct AboutView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
@@ -46,10 +45,9 @@ struct AboutView: View {
                             }
                         }
                         Button(String(localized: .license)) {
-                            let window = DependencyListWindow()
-                            let licensesWindowColtroller = NSWindowController(window: window)
-                            licensesWindowColtroller.showWindow(nil)
-                            window.center()
+                            if let url = Bundle.main.url(forResource: "Acknowledgements", withExtension: "txt") {
+                                NSWorkspace.shared.open(url)
+                            }
                         }
                         Button(String(localized: .checkForUpdates), action: updaterViewModel.checkForUpdates)
                             .disabled(!updaterViewModel.canCheckForUpdates)
