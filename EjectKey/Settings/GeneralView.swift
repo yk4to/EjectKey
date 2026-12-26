@@ -6,20 +6,20 @@
 //
 
 import SwiftUI
-import LaunchAtLogin
 import Defaults
+import ServiceManagement
 
 struct GeneralView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
+    
+    @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
     
     @Default(.showNumberOfConnectedVolumes) var showNumberOfConnectedVolumes
 
     var body: some View {
         SettingsForm {
             Section {
-                LaunchAtLogin.Toggle {
-                    Text(.launchAtLogin)
-                }
+                Toggle(String(localized: .launchAtLogin), isOn: Binding(get: { launchesAtLogin }, set: setLaunchAtLogin))
             }
             Section {
                 Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $updaterViewModel.automaticallyChecksForUpdates)
@@ -37,6 +37,20 @@ struct GeneralView: View {
                 Defaults.Toggle(String(localized: .showDetailedInformation), key: .showDetailedInformation)
             }
         }
+    }
+    
+    private func setLaunchAtLogin(_ isEnabled: Bool) {
+        do {
+            if isEnabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("Failed to change launch at login: \(error.localizedDescription)")
+        }
+        // Registration can fail or wait for approval in System Settings
+        launchesAtLogin = SMAppService.mainApp.status == .enabled
     }
 }
 
