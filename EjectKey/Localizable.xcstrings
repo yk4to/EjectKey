@@ -494,6 +494,23 @@
         }
       }
     },
+    "other_volumes_are_still_connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other volumes on this disk are still connected."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このディスクの他のボリュームはまだ接続されています。"
+          }
+        }
+      }
+    },
     "quit" : {
       "extractionState" : "manual",
       "localizations" : {
