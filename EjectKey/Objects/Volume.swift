@@ -58,9 +58,7 @@ class Volume {
             return nil
         }
         
-        // swiftlint:disable force_cast
         let uuid = idVal as! CFUUID
-        // swiftlint:enable force_cast
         guard let cfID = CFUUIDCreateString(kCFAllocatorDefault, uuid) else {
             return nil
         }
@@ -114,9 +112,7 @@ class Volume {
         if let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary,
             let iconName = iconDict.object(forKey: kIOBundleResourceFileKey) as? NSString
         {
-            // swiftlint:disable force_cast
             let identifier = iconDict.object(forKey: kCFBundleIdentifierKey as String) as! CFString
-            // swiftlint:enable force_cast
             
             let bundleUrl = Unmanaged.takeRetainedValue(KextManagerCreateURLForBundleIdentifier(kCFAllocatorDefault, identifier))() as URL
             if let bundle = Bundle(url: bundleUrl),

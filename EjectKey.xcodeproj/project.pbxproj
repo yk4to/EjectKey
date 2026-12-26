@@ -179,7 +179,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				D68DAFB22979946F009062CB /* PBXTargetDependency */,
 			);
 			name = EjectKey;
 			packageProductDependencies = (
@@ -218,7 +217,6 @@
 			packageReferences = (
 				D6288B3F28A0CB9800F80FF1 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
 				D6EF55A72962F714002E36EC /* XCRemoteSwiftPackageReference "Sparkle" */,
-				D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */,
 			);
 			productRefGroup = D6288AC5289EB5DB00F80FF1;
 			projectDirPath = "";
@@ -274,13 +272,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		D68DAFB22979946F009062CB /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = D68DAFB12979946F009062CB /* SwiftLint */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D6288ADB289EB5DC00F80FF1 /* Debug */ = {
@@ -500,14 +491,6 @@
 				kind = branch;
 			};
 		};
-		D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/lukepistrol/SwiftLintPlugin";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.2.2;
-			};
-		};
 		D6EF55A72962F714002E36EC /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
@@ -523,11 +506,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D6288B3F28A0CB9800F80FF1 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
 			productName = KeyboardShortcuts;
-		};
-		D68DAFB12979946F009062CB /* SwiftLint */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */;
-			productName = "plugin:SwiftLint";
 		};
 		D6EF55A82962F714002E36EC /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;

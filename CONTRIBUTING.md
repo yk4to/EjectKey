@@ -20,6 +20,12 @@ Open `EjectKey/Localizable.xcstrings` in Xcode to edit translations or add a lan
 
 Please match the existing coding style as much as possible.
 
+The code is formatted with swift-format, which comes with Xcode. Format your changes before opening a pull request:
+
+```sh
+xcrun swift-format format --in-place --parallel --recursive EjectKey
+```
+
 ## License
 
 This project is licensed under the MIT license, and so will your contributions.

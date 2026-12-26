@@ -35,6 +35,8 @@ jobs:
         with:
           fetch-depth: 0 # The build number is the commit count
           persist-credentials: false
+      - name: Check formatting
+        run: xcrun swift-format lint --strict --parallel --recursive EjectKey
       - name: Get version number
         id: version
         run: |
@@ -64,7 +66,6 @@ jobs:
             -archivePath build/EjectKey.xcarchive \
             -clonedSourcePackagesDirPath SourcePackages \
             -disableAutomaticPackageResolution \
-            -skipPackagePluginValidation \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD" \
             | xcbeautify --renderer github-actions
