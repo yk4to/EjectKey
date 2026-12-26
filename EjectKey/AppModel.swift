@@ -14,6 +14,7 @@ final class AppModel {
     
     var allVolumes: [Volume] = []
     var units: [Unit] = []
+    var ejectingVolumeIds: Set<String> = []
     
     let userNotificationCenter = UNUserNotificationCenter.current()
     
