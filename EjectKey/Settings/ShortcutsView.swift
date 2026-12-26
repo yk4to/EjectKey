@@ -11,7 +11,11 @@ import KeyboardShortcuts
 struct ShortcutsView: View {
     var body: some View {
         SettingsForm {
-            KeyboardShortcuts.Recorder(String(localized: .ejectAllVolumes), name: .ejectAllVolumes)
+            HStack {
+                Text(.ejectAllVolumes)
+                Spacer()
+                KeyboardShortcuts.Recorder(for: .ejectAllVolumes)
+            }
         }
     }
 }
