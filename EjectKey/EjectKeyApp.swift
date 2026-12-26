@@ -6,12 +6,10 @@
 //
 
 import SwiftUI
-import Defaults
 
 @main
 struct EjectKeyApp: App {
-    @Default(.showNumberOfConnectedVolumes) var showNumberOfConnectedVolumes
-    @Default(.doNotDisplayNumbersWhenNothingIsConnected) var doNotDisplayNumbersWhenNothingIsConnected
+    private let settings = AppSettings.shared
     
     @StateObject var model = AppModel()
     @StateObject var updaterViewModel = UpdaterViewModel()
@@ -23,9 +21,9 @@ struct EjectKeyApp: App {
                 .environmentObject(updaterViewModel)
         } label: {
             Image(systemName: "eject.fill")
-            if !(doNotDisplayNumbersWhenNothingIsConnected && model.allVolumes.isEmpty) {
+            if !(settings.doNotDisplayNumbersWhenNothingIsConnected && model.allVolumes.isEmpty) {
                 Text(String(model.allVolumes.count))
-                    .hidden(!showNumberOfConnectedVolumes)
+                    .hidden(!settings.showNumberOfConnectedVolumes)
             }
         }
         Settings {

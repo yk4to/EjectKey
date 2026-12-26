@@ -8,8 +8,8 @@
 // ref: https://sparkle-project.org/documentation/programmatic-setup/
 // ref: https://github.com/RobotsAndPencils/XcodesApp/blob/main/Xcodes/Frontend/Preferences/UpdatesPreferencePane.swift
 
+import Combine
 import Sparkle
-import Defaults
 
 // This view model class publishes when new updates can be checked by the user
 final class UpdaterViewModel: ObservableObject {

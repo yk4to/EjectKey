@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Defaults
 import ServiceManagement
 
 struct GeneralView: View {
@@ -14,7 +13,7 @@ struct GeneralView: View {
     
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
     
-    @Default(.showNumberOfConnectedVolumes) var showNumberOfConnectedVolumes
+    @Bindable private var settings = AppSettings.shared
 
     var body: some View {
         SettingsForm {
@@ -25,16 +24,16 @@ struct GeneralView: View {
                 Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $updaterViewModel.automaticallyChecksForUpdates)
             }
             Section {
-                Defaults.Toggle(String(localized: .showNumberOfConnectedVolumes), key: .showNumberOfConnectedVolumes)
-                Defaults.Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), key: .doNotDisplayNumbersWhenNothingIsConnected)
-                    .disabled(!showNumberOfConnectedVolumes)
-                    .foregroundColor(showNumberOfConnectedVolumes ? .primary : .secondary)
+                Toggle(String(localized: .showNumberOfConnectedVolumes), isOn: $settings.showNumberOfConnectedVolumes)
+                Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), isOn: $settings.doNotDisplayNumbersWhenNothingIsConnected)
+                    .disabled(!settings.showNumberOfConnectedVolumes)
+                    .foregroundColor(settings.showNumberOfConnectedVolumes ? .primary : .secondary)
             }
             Section {
-                Defaults.Toggle(String(localized: .showEjectAllVolumesButton), key: .showEjectAllVolumesButton)
-                Defaults.Toggle(String(localized: .showEjectAllVolumesInDiskButtons), key: .showEjectAllVolumesInDiskButtons)
-                Defaults.Toggle(String(localized: .showActionMenu), key: .showActionMenu)
-                Defaults.Toggle(String(localized: .showDetailedInformation), key: .showDetailedInformation)
+                Toggle(String(localized: .showEjectAllVolumesButton), isOn: $settings.showEjectAllVolumesButton)
+                Toggle(String(localized: .showEjectAllVolumesInDiskButtons), isOn: $settings.showEjectAllVolumesInDiskButtons)
+                Toggle(String(localized: .showActionMenu), isOn: $settings.showActionMenu)
+                Toggle(String(localized: .showDetailedInformation), isOn: $settings.showDetailedInformation)
             }
         }
     }

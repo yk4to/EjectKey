@@ -6,7 +6,6 @@
 //
 
 import AppKit
-import Defaults
 import AudioToolbox
 
 extension AppModel {
@@ -17,9 +16,9 @@ extension AppModel {
             }
             let isLastVolume = unit.volumes.count == 1
             volume.unmount(unmountAndEject: isLastVolume, withoutUI: false) { error in
-                if error.isNil {
+                if error == nil {
                     // Succeeded
-                    if Defaults[.sendWhenVolumeIsEjected] {
+                    if AppSettings.shared.sendWhenVolumeIsEjected {
                         self.sendNotification(
                             title: String(localized: .volWasSuccessfullyEjected(volumeName: volume.name)),
                             body: volume.isVirtual ? String(localized: .thisVolumeIsAVirtualInterface) : String(localized: .safelyRemoved),
@@ -29,7 +28,7 @@ extension AppModel {
                     }
                 } else {
                     // Failed
-                    if Defaults[.sendWhenVolumeIsEjected] {
+                    if AppSettings.shared.sendWhenVolumeIsEjected {
                         self.sendNotification(
                             title: String(localized: .failedToEjectVol(volumeName: volume.name)),
                             body: error!.localizedDescription,
@@ -38,7 +37,7 @@ extension AppModel {
                         )
                     }
                     
-                    if Defaults[.showQuitDialogWhenEjectionFails] {
+                    if AppSettings.shared.showQuitDialogWhenEjectionFails {
                         DispatchQueue.global().async {
                             let culpritApps = volume.getCulpritApps()
                             
@@ -97,7 +96,7 @@ extension AppModel {
     }
     
     func checkMountedVolumes(old: [Volume], new: [Volume]) {
-        if !Defaults[.sendWhenVolumeIsConnected] {
+        if !AppSettings.shared.sendWhenVolumeIsConnected {
             return
         }
         
@@ -106,7 +105,7 @@ extension AppModel {
             let mountedVolumes = new.filter({ !oldIds.contains($0.id) })
             
             for volume in mountedVolumes {
-                if Defaults[.doNotSendNotificationsAboutVirtualVolumes] && volume.isVirtual {
+                if AppSettings.shared.doNotSendNotificationsAboutVirtualVolumes && volume.isVirtual {
                     return
                 }
                 
@@ -123,7 +122,7 @@ extension AppModel {
     }
     
     func checkEjectedVolumes(old: [Volume], new: [Volume]) {
-        if !Defaults[.showMoveToTrashDialog] {
+        if !AppSettings.shared.showMoveToTrashDialog {
             return
         }
         

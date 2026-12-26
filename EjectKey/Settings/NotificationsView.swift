@@ -6,20 +6,16 @@
 //
 
 import SwiftUI
-import Defaults
 import UserNotifications
 
 struct NotificationsView: View {
-    @Default(.sendWhenVolumeIsConnected) var sendWhenVolumeIsConnected
-    @Default(.sendWhenVolumeIsEjected) var sendWhenVolumeIsEjected
-    @Default(.doNotSendNotificationsAboutVirtualVolumes) var doNotSendNotificationsAboutVirtualVolumes
-    @Default(.soundWhenSendingNotifications) var soundWhenSendingNotifications
+    @Bindable private var settings = AppSettings.shared
     
     @State private var isAuthed = true
     
     var body: some View {
         SettingsForm {
-            if ( sendWhenVolumeIsConnected || sendWhenVolumeIsEjected ) && !isAuthed {
+            if ( settings.sendWhenVolumeIsConnected || settings.sendWhenVolumeIsEjected ) && !isAuthed {
                 Section {
                     HStack {
                         Label(String(localized: .notificationsAreNotAllowed), systemImage: "exclamationmark.triangle")
@@ -30,12 +26,12 @@ struct NotificationsView: View {
                 }
             }
             Section {
-                Toggle(String(localized: .whenVolumeIsConnected), isOn: $sendWhenVolumeIsConnected)
-                Toggle(String(localized: .whenVolumeIsEjected), isOn: $sendWhenVolumeIsEjected)
+                Toggle(String(localized: .whenVolumeIsConnected), isOn: $settings.sendWhenVolumeIsConnected)
+                Toggle(String(localized: .whenVolumeIsEjected), isOn: $settings.sendWhenVolumeIsEjected)
             }
             Section {
-                Toggle(String(localized: .doNotSendNotificationsAboutVirtualVolumes), isOn: $doNotSendNotificationsAboutVirtualVolumes)
-                Toggle(String(localized: .soundWhenSendingNotifications), isOn: $soundWhenSendingNotifications)
+                Toggle(String(localized: .doNotSendNotificationsAboutVirtualVolumes), isOn: $settings.doNotSendNotificationsAboutVirtualVolumes)
+                Toggle(String(localized: .soundWhenSendingNotifications), isOn: $settings.soundWhenSendingNotifications)
             }
         }
         .onAppear {

@@ -6,11 +6,9 @@
 //
 
 import SwiftUI
-import Defaults
 
 struct ExperimentalView: View {
-    @Default(.showQuitDialogWhenEjectionFails) var showQuitDialogWhenEjectionFails
-    @Default(.showMoveToTrashDialog) var showMoveToTrashDialog
+    @Bindable private var settings = AppSettings.shared
 
     var body: some View {
         SettingsForm {
@@ -19,10 +17,10 @@ struct ExperimentalView: View {
                     .foregroundColor(.secondary)
             }
             Section {
-                Toggle(String(localized: .showQuitDialogWhenEjectionFails), isOn: $showQuitDialogWhenEjectionFails)
+                Toggle(String(localized: .showQuitDialogWhenEjectionFails), isOn: $settings.showQuitDialogWhenEjectionFails)
             }
             Section {
-                Toggle(String(localized: .showMoveToTrashDialog), isOn: $showMoveToTrashDialog)
+                Toggle(String(localized: .showMoveToTrashDialog), isOn: $settings.showMoveToTrashDialog)
             }
         }
     }

@@ -6,9 +6,8 @@
 //
 
 import SwiftUI
-import Defaults
 
-enum SettingsPage: String, CaseIterable, Defaults.Serializable {
+enum SettingsPage: String, CaseIterable {
     case general
     case shortcuts
     case notifications
@@ -47,20 +46,20 @@ enum SettingsPage: String, CaseIterable, Defaults.Serializable {
 }
 
 struct SettingsView: View {
-    @Default(.selectedSettingsPage) var selectedSettingsPage
+    @Bindable private var settings = AppSettings.shared
     
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
         NavigationSplitView {
-            List(SettingsPage.allCases, id: \.self, selection: $selectedSettingsPage) { page in
+            List(SettingsPage.allCases, id: \.self, selection: $settings.selectedSettingsPage) { page in
                 Label(page.title, systemImage: page.icon)
             }
             .toolbar(removing: .sidebarToggle)
             .navigationSplitViewColumnWidth(190)
         } detail: {
-            content(of: selectedSettingsPage)
-                .navigationTitle(selectedSettingsPage.title)
+            content(of: settings.selectedSettingsPage)
+                .navigationTitle(settings.selectedSettingsPage.title)
                 .toolbar {
                     // The toolbar gets its full height only when it has an item
                     if #available(macOS 26, *) {

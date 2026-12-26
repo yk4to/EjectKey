@@ -6,15 +6,11 @@
 //
 
 import SwiftUI
-import Defaults
 
 struct MenuView: View {
     @ObservedObject var model: AppModel
     
-    @Default(.showEjectAllVolumesButton) var showEjectAllVolumesButton
-    @Default(.showEjectAllVolumesInDiskButtons) var showEjectAllVolumesInDiskButtons
-    @Default(.showActionMenu) var showActionMenu
-    @Default(.showDetailedInformation) var showDetailedInformation
+    private let settings = AppSettings.shared
     
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
     
@@ -27,12 +23,12 @@ struct MenuView: View {
             Button(String(localized: .ejectAllVolumes)) {
                 model.ejectAll()
             }
-            .hidden(!showEjectAllVolumesButton || model.units.count <= 1)
+            .hidden(!settings.showEjectAllVolumesButton || model.units.count <= 1)
             Divider()
-                .hidden(!showEjectAllVolumesButton || model.units.count <= 1)
+                .hidden(!settings.showEjectAllVolumesButton || model.units.count <= 1)
             
             ForEach(model.units.sorted(by: { $0.minNumber < $1.minNumber }), id: \.devicePath) { unit in
-                if showDetailedInformation {
+                if settings.showDetailedInformation {
                     if unit.isDiskImage {
                         Text(.diskImage)
                     } else {
@@ -50,10 +46,10 @@ struct MenuView: View {
                 Button(String(localized: .ejectNumVolumes(count: unit.volumes.count))) {
                     model.ejectAllVolumeInDisk(unit)
                 }
-                .hidden(!showEjectAllVolumesInDiskButtons || unit.volumes.count <= 1)
+                .hidden(!settings.showEjectAllVolumesInDiskButtons || unit.volumes.count <= 1)
                 
                 ForEach(unit.volumes.sorted(by: {$0.bsdName < $1.bsdName}), id: \.id) { volume in
-                    if showActionMenu {
+                    if settings.showActionMenu {
                         Menu {
                             Button(String(localized: .eject)) {
                                 model.eject(volume)
@@ -61,7 +57,7 @@ struct MenuView: View {
                             Button(String(localized: .showInFinder)) {
                                 NSWorkspace.shared.activateFileViewerSelecting([volume.url])
                             }
-                            if showDetailedInformation {
+                            if settings.showDetailedInformation {
                                 Divider()
                                 Text(volume.type)
                                 Text(verbatim: "\(String(localized: .size)): \(volume.size.formatted(.byteCount(style: .file)))")
@@ -112,7 +108,7 @@ struct MenuView: View {
     }
     
     private func showAbout() {
-        Defaults[.selectedSettingsPage] = .about
+        settings.selectedSettingsPage = .about
         showSettings()
     }
     
