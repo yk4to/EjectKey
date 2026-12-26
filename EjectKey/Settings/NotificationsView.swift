@@ -22,20 +22,20 @@ struct NotificationsView: View {
             if ( sendWhenVolumeIsConnected || sendWhenVolumeIsEjected ) && !isAuthed {
                 Section {
                     HStack {
-                        Label(L10n.notificationsAreNotAllowed, systemSymbol: .exclamationmarkTriangle)
-                        Button(L10n.openSettings) {
+                        Label(String(localized: .notificationsAreNotAllowed), systemSymbol: .exclamationmarkTriangle)
+                        Button(String(localized: .openSettings)) {
                             NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Library/PreferencePanes/Notifications.prefPane"))
                         }
                     }
                 }
             }
             Section {
-                Toggle(L10n.whenVolumeIsConnected, isOn: $sendWhenVolumeIsConnected)
-                Toggle(L10n.whenVolumeIsEjected, isOn: $sendWhenVolumeIsEjected)
+                Toggle(String(localized: .whenVolumeIsConnected), isOn: $sendWhenVolumeIsConnected)
+                Toggle(String(localized: .whenVolumeIsEjected), isOn: $sendWhenVolumeIsEjected)
             }
             Section {
-                Toggle(L10n.doNotSendNotificationsAboutVirtualVolumes, isOn: $doNotSendNotificationsAboutVirtualVolumes)
-                Toggle(L10n.soundWhenSendingNotifications, isOn: $soundWhenSendingNotifications)
+                Toggle(String(localized: .doNotSendNotificationsAboutVirtualVolumes), isOn: $doNotSendNotificationsAboutVirtualVolumes)
+                Toggle(String(localized: .soundWhenSendingNotifications), isOn: $soundWhenSendingNotifications)
             }
         }
         .onAppear {

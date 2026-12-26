@@ -10,8 +10,7 @@
 		D6288AD2289EB5DB00F80FF1 /* EjectKeyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AD1289EB5DB00F80FF1 /* EjectKeyApp.swift */; };
 		D6288AD6289EB5DC00F80FF1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6288AD5289EB5DC00F80FF1 /* Assets.xcassets */; };
 		D6288AD9289EB5DC00F80FF1 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6288AD8289EB5DC00F80FF1 /* Preview Assets.xcassets */; };
-		D6288AE2289EBD1C00F80FF1 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D6288AE4289EBD1C00F80FF1 /* Localizable.strings */; };
-		D6288AE9289EBE5600F80FF1 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AE8289EBE5600F80FF1 /* Strings.swift */; };
+		D6288AE2289EBD1C00F80FF1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D6288AE4289EBD1C00F80FF1 /* Localizable.xcstrings */; };
 		D6288AEE289EC0E200F80FF1 /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = D6288AED289EC0E200F80FF1 /* Defaults */; };
 		D6288AF4289EC11700F80FF1 /* SFSafeSymbols in Frameworks */ = {isa = PBXBuildFile; productRef = D6288AF3289EC11700F80FF1 /* SFSafeSymbols */; };
 		D6288AF8289EC3F200F80FF1 /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AF7289EC3F200F80FF1 /* Commands.swift */; };
@@ -67,9 +66,7 @@
 		D6288AD5289EB5DC00F80FF1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6288AD8289EB5DC00F80FF1 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		D6288ADA289EB5DC00F80FF1 /* EjectKey.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EjectKey.entitlements; sourceTree = "<group>"; };
-		D6288AE3289EBD1C00F80FF1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		D6288AE5289EBD1D00F80FF1 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
-		D6288AE8289EBE5600F80FF1 /* Strings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		D6288AE4289EBD1C00F80FF1 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		D6288AF7289EC3F200F80FF1 /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
 		D6288AF9289EC41900F80FF1 /* Observers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Observers.swift; sourceTree = "<group>"; };
 		D6288AFB289EC43400F80FF1 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
@@ -146,8 +143,7 @@
 				D6288B15289EC78900F80FF1 /* Utils */,
 				D6288AD5289EB5DC00F80FF1 /* Assets.xcassets */,
 				D6288ADA289EB5DC00F80FF1 /* EjectKey.entitlements */,
-				D6288AE4289EBD1C00F80FF1 /* Localizable.strings */,
-				D6288AE7289EBDFE00F80FF1 /* Generated */,
+				D6288AE4289EBD1C00F80FF1 /* Localizable.xcstrings */,
 				D6288AD7289EB5DC00F80FF1 /* Preview Content */,
 			);
 			path = EjectKey;
@@ -159,14 +155,6 @@
 				D6288AD8289EB5DC00F80FF1 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
-			sourceTree = "<group>";
-		};
-		D6288AE7289EBDFE00F80FF1 /* Generated */ = {
-			isa = PBXGroup;
-			children = (
-				D6288AE8289EBE5600F80FF1 /* Strings.swift */,
-			);
-			path = Generated;
 			sourceTree = "<group>";
 		};
 		D6288AFD289EC45000F80FF1 /* Objects */ = {
@@ -250,7 +238,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				D68DAFBA29799C82009062CB /* PBXTargetDependency */,
 				D68DAFB22979946F009062CB /* PBXTargetDependency */,
 				D6B238D0296020560049CF72 /* PBXTargetDependency */,
 			);
@@ -301,7 +288,6 @@
 				D6EF55A72962F714002E36EC /* XCRemoteSwiftPackageReference "Sparkle" */,
 				D637A85D2974374C00C6DD7D /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
 				D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */,
-				D68DAFB829799C76009062CB /* XCRemoteSwiftPackageReference "SwiftGenPlugin" */,
 				D6EDD7F42A5FD752005FFF3F /* XCRemoteSwiftPackageReference "SwiftUI-Introspect" */,
 			);
 			productRefGroup = D6288AC5289EB5DB00F80FF1;
@@ -319,7 +305,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D6288AD9289EB5DC00F80FF1 /* Preview Assets.xcassets in Resources */,
-				D6288AE2289EBD1C00F80FF1 /* Localizable.strings in Resources */,
+				D6288AE2289EBD1C00F80FF1 /* Localizable.xcstrings in Resources */,
 				D6288AD6289EB5DC00F80FF1 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -337,7 +323,6 @@
 				D6288B19289EC7B600F80FF1 /* Unique.swift in Sources */,
 				D6EEFE192962C335002B64AA /* Unit.swift in Sources */,
 				D65AB5612A6CAACB00311461 /* Command.swift in Sources */,
-				D6288AE9289EBE5600F80FF1 /* Strings.swift in Sources */,
 				D6288AFA289EC41900F80FF1 /* Observers.swift in Sources */,
 				D65DE28C2A19F4F40051AAE3 /* EffectView.swift in Sources */,
 				D696B78B29126D65001DD6FE /* MenuView.swift in Sources */,
@@ -368,27 +353,11 @@
 			isa = PBXTargetDependency;
 			productRef = D68DAFB12979946F009062CB /* SwiftLint */;
 		};
-		D68DAFBA29799C82009062CB /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = D68DAFB929799C82009062CB /* SwiftGenPlugin */;
-		};
 		D6B238D0296020560049CF72 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			productRef = D6B238CF296020560049CF72 /* PrepareDependencyList */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin PBXVariantGroup section */
-		D6288AE4289EBD1C00F80FF1 /* Localizable.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				D6288AE3289EBD1C00F80FF1 /* en */,
-				D6288AE5289EBD1D00F80FF1 /* ja */,
-			);
-			name = Localizable.strings;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		D6288ADB289EB5DC00F80FF1 /* Debug */ = {
@@ -448,6 +417,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -504,6 +474,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -646,14 +617,6 @@
 				minimumVersion = 0.2.2;
 			};
 		};
-		D68DAFB829799C76009062CB /* XCRemoteSwiftPackageReference "SwiftGenPlugin" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/BookBeat/SwiftGenPlugin";
-			requirement = {
-				branch = "xcodeproject-support";
-				kind = branch;
-			};
-		};
 		D6B238CC29601E690049CF72 /* XCRemoteSwiftPackageReference "DependencyList" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Kyome22/DependencyList";
@@ -705,11 +668,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */;
 			productName = "plugin:SwiftLint";
-		};
-		D68DAFB929799C82009062CB /* SwiftGenPlugin */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D68DAFB829799C76009062CB /* XCRemoteSwiftPackageReference "SwiftGenPlugin" */;
-			productName = "plugin:SwiftGenPlugin";
 		};
 		D6B238CD29601E690049CF72 /* DependencyList */ = {
 			isa = XCSwiftPackageProductDependency;

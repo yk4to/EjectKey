@@ -11,7 +11,7 @@ import KeyboardShortcuts
 struct ShortcutsView: View {
     var body: some View {
         SettingsForm {
-            KeyboardShortcuts.Recorder(L10n.ejectAllVolumes, name: .ejectAllVolumes)
+            KeyboardShortcuts.Recorder(String(localized: .ejectAllVolumes), name: .ejectAllVolumes)
         }
     }
 }

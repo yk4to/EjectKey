@@ -15,14 +15,14 @@ struct ExperimentalView: View {
     var body: some View {
         SettingsForm {
             Section {
-                Label(L10n.experimentalNote, systemSymbol: .exclamationmarkCircle)
+                Label(String(localized: .experimentalNote), systemSymbol: .exclamationmarkCircle)
                     .foregroundColor(.secondary)
             }
             Section {
-                Toggle(L10n.showQuitDialogWhenEjectionFails, isOn: $showQuitDialogWhenEjectionFails)
+                Toggle(String(localized: .showQuitDialogWhenEjectionFails), isOn: $showQuitDialogWhenEjectionFails)
             }
             Section {
-                Toggle(L10n.showMoveToTrashDialog, isOn: $showMoveToTrashDialog)
+                Toggle(String(localized: .showMoveToTrashDialog), isOn: $showMoveToTrashDialog)
             }
         }
     }

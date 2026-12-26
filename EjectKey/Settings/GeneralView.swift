@@ -19,11 +19,11 @@ struct GeneralView: View {
         SettingsForm {
             Section {
                 LaunchAtLogin.Toggle {
-                    Text(L10n.launchAtLogin)
+                    Text(.launchAtLogin)
                 }
             }
             Section {
-                Toggle(L10n.checkForUpdatesAutomatically, isOn: $automaticallyChecksForUpdates)
+                Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $automaticallyChecksForUpdates)
                     .onChange(of: automaticallyChecksForUpdates) { newValue in
                         updaterViewModel.automaticallyChecksForUpdates = newValue
                     }
@@ -32,16 +32,16 @@ struct GeneralView: View {
                     }
             }
             Section {
-                Defaults.Toggle(L10n.showNumberOfConnectedVolumes, key: .showNumberOfConnectedVolumes)
-                Defaults.Toggle(L10n.doNotDisplayNumbersWhenNothingIsConnected, key: .doNotDisplayNumbersWhenNothingIsConnected)
+                Defaults.Toggle(String(localized: .showNumberOfConnectedVolumes), key: .showNumberOfConnectedVolumes)
+                Defaults.Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), key: .doNotDisplayNumbersWhenNothingIsConnected)
                     .disabled(!showNumberOfConnectedVolumes)
                     .foregroundColor(showNumberOfConnectedVolumes ? .primary : .secondary)
             }
             Section {
-                Defaults.Toggle(L10n.showEjectAllVolumesButton, key: .showEjectAllVolumesButton)
-                Defaults.Toggle(L10n.showEjectAllVolumesInDiskButtons, key: .showEjectAllVolumesInDiskButtons)
-                Defaults.Toggle(L10n.showActionMenu, key: .showActionMenu)
-                Defaults.Toggle(L10n.showDetailedInformation, key: .showDetailedInformation)
+                Defaults.Toggle(String(localized: .showEjectAllVolumesButton), key: .showEjectAllVolumesButton)
+                Defaults.Toggle(String(localized: .showEjectAllVolumesInDiskButtons), key: .showEjectAllVolumesInDiskButtons)
+                Defaults.Toggle(String(localized: .showActionMenu), key: .showActionMenu)
+                Defaults.Toggle(String(localized: .showDetailedInformation), key: .showDetailedInformation)
             }
         }
     }

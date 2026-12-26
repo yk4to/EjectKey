@@ -25,7 +25,7 @@ struct AboutView: View {
                         .font(.largeTitle)
                     Spacer()
                         .frame(height: 0.4)
-                    Text("\(L10n.version) \(version ?? "unknown") (\(build ?? "unknown"))")
+                    Text("\(String(localized: .version)) \(version ?? "unknown") (\(build ?? "unknown"))")
                         .foregroundColor(Color.secondary)
                         .textSelection(.enabled)
                     Spacer()
@@ -35,7 +35,7 @@ struct AboutView: View {
                         .font(.callout)
                     Spacer()
                         .frame(height: 4)
-                    Text(L10n.acknowledgments)
+                    Text(.acknowledgments)
                         .foregroundColor(Color.secondary)
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
@@ -45,13 +45,13 @@ struct AboutView: View {
                                 NSWorkspace.shared.open(url)
                             }
                         }
-                        Button(L10n.license) {
+                        Button(String(localized: .license)) {
                             let window = DependencyListWindow()
                             let licensesWindowColtroller = NSWindowController(window: window)
                             licensesWindowColtroller.showWindow(nil)
                             window.center()
                         }
-                        Button(L10n.checkForUpdates, action: updaterViewModel.checkForUpdates)
+                        Button(String(localized: .checkForUpdates), action: updaterViewModel.checkForUpdates)
                             .disabled(!updaterViewModel.canCheckForUpdates)
                     }
                 }

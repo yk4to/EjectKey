@@ -14,9 +14,9 @@ enum ControlStripButtonAction: String, CaseIterable, Defaults.Serializable {
     var localized: String {
         switch self {
         case .ejectAll:
-            return L10n.ejectAllVolumes
+            return String(localized: .ejectAllVolumes)
         case .actAsMediaEjectKey:
-            return L10n.actAsMediaEjectKey
+            return String(localized: .actAsMediaEjectKey)
         }
     }
 }

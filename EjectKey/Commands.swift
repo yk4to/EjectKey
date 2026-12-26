@@ -21,8 +21,8 @@ extension AppModel {
                     // Succeeded
                     if Defaults[.sendWhenVolumeIsEjected] {
                         self.sendNotification(
-                            title: L10n.volWasSuccessfullyEjected(volume.name),
-                            body: volume.isVirtual ? L10n.thisVolumeIsAVirtualInterface : L10n.safelyRemoved,
+                            title: String(localized: .volWasSuccessfullyEjected(volumeName: volume.name)),
+                            body: volume.isVirtual ? String(localized: .thisVolumeIsAVirtualInterface) : String(localized: .safelyRemoved),
                             sound: .default,
                             identifier: UUID().uuidString
                         )
@@ -31,7 +31,7 @@ extension AppModel {
                     // Failed
                     if Defaults[.sendWhenVolumeIsEjected] {
                         self.sendNotification(
-                            title: L10n.failedToEjectVol(volume.name),
+                            title: String(localized: .failedToEjectVol(volumeName: volume.name)),
                             body: error!.localizedDescription,
                             sound: .defaultCritical,
                             identifier: UUID().uuidString
@@ -60,9 +60,9 @@ extension AppModel {
                             DispatchQueue.main.async {
                                 self.alert(
                                     alertStyle: .warning,
-                                    messageText: L10n.theFollowingApplicationsAreUsingVol(volume.name),
+                                    messageText: String(localized: .theFollowingApplicationsAreUsingVol(volumeName: volume.name)),
                                     informativeText: infoText,
-                                    buttonTitle: L10n.quit,
+                                    buttonTitle: String(localized: .quit),
                                     showCancelButton: true,
                                     hasDestructiveAction: true
                                 ) {
@@ -112,8 +112,8 @@ extension AppModel {
                 
                 DispatchQueue.main.async {
                     self.sendNotification(
-                        title: L10n.volumeConnected,
-                        body: volume.isVirtual ? L10n.volIsAVirtualInterface(volume.name) : L10n.volIsAPhysicalDevice(volume.name),
+                        title: String(localized: .volumeConnected),
+                        body: volume.isVirtual ? String(localized: .volIsAVirtualInterface(volumeName: volume.name)) : String(localized: .volIsAPhysicalDevice(volumeName: volume.name)),
                         sound: .default,
                         identifier: UUID().uuidString
                     )
@@ -159,9 +159,9 @@ extension AppModel {
                 DispatchQueue.main.async {
                     self.alert(
                         alertStyle: .informational,
-                        messageText: L10n.foundTheFollowingDmgFiles,
+                        messageText: String(localized: .foundTheFollowingDmgFiles),
                         informativeText: dmgFileNames.joined(separator: "\n"),
-                        buttonTitle: L10n.moveToTrash,
+                        buttonTitle: String(localized: .moveToTrash),
                         showCancelButton: true,
                         hasDestructiveAction: true
                     ) {

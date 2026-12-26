@@ -13,9 +13,9 @@ struct TouchBarView: View {
     
     var body: some View {
         SettingsForm {
-            Defaults.Toggle(L10n.showControlStripButton, key: .showControlStripButton)
-            Defaults.Toggle(L10n.displayOnlyWhenExternalVolumeIsConnected, key: .displayOnlyWhenExternalVolumeIsConnected)
-            Picker(L10n.actionWhenButtonIsPressed, selection: $controlStripButtonAction) {
+            Defaults.Toggle(String(localized: .showControlStripButton), key: .showControlStripButton)
+            Defaults.Toggle(String(localized: .displayOnlyWhenExternalVolumeIsConnected), key: .displayOnlyWhenExternalVolumeIsConnected)
+            Picker(String(localized: .actionWhenButtonIsPressed), selection: $controlStripButtonAction) {
                 ForEach(ControlStripButtonAction.allCases, id: \.self) { action in
                     Text(action.localized).tag(action)
                 }

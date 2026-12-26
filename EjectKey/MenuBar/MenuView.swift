@@ -22,9 +22,9 @@ struct MenuView: View {
     
     var body: some View {
         if model.units.isEmpty {
-            Text(L10n.noExternalVolumeConnected)
+            Text(.noExternalVolumeConnected)
         } else {
-            Button(L10n.ejectAllVolumes) {
+            Button(String(localized: .ejectAllVolumes)) {
                 model.ejectAll()
             }
             .hidden(!showEjectAllVolumesButton || model.units.count <= 1)
@@ -34,20 +34,20 @@ struct MenuView: View {
             ForEach(model.units.sorted(by: { $0.minNumber < $1.minNumber }), id: \.devicePath) { unit in
                 if showDetailedInformation {
                     if unit.isDiskImage {
-                        Text(L10n.diskImage)
+                        Text(.diskImage)
                     } else {
                         Text("\(unit.deviceVendor) \(unit.deviceModel) (\(unit.deviceProtocol))")
                     }
                 } else {
                     let numbersStr = unit.numbers.map(String.init).joined(separator: ", ")
                     if unit.isDiskImage {
-                        Text(L10n.diskImageNum(numbersStr))
+                        Text(.diskImageNum(numbers: numbersStr))
                     } else {
-                        Text(L10n.diskNum(numbersStr))
+                        Text(.diskNum(numbers: numbersStr))
                     }
                 }
                 
-                Button(L10n.ejectNumVolumes(unit.volumes.count)) {
+                Button(String(localized: .ejectNumVolumes(count: unit.volumes.count))) {
                     model.ejectAllVolumeInDisk(unit)
                 }
                 .hidden(!showEjectAllVolumesInDiskButtons || unit.volumes.count <= 1)
@@ -55,16 +55,16 @@ struct MenuView: View {
                 ForEach(unit.volumes.sorted(by: {$0.bsdName < $1.bsdName}), id: \.id) { volume in
                     if showActionMenu {
                         Menu {
-                            Button(L10n.eject) {
+                            Button(String(localized: .eject)) {
                                 model.eject(volume)
                             }
-                            Button(L10n.showInFinder) {
+                            Button(String(localized: .showInFinder)) {
                                 NSWorkspace.shared.activateFileViewerSelecting([volume.url])
                             }
                             if showDetailedInformation {
                                 Divider()
                                 Text(volume.type)
-                                Text("\(L10n.size): \(volume.size.formatted(.byteCount(style: .file)))")
+                                Text("\(String(localized: .size)): \(volume.size.formatted(.byteCount(style: .file)))")
                                 Text("ID: \(volume.bsdName)")
                             }
                         } label: {
@@ -91,15 +91,15 @@ struct MenuView: View {
             }
         }
         Divider()
-        Button(L10n.settings) {
+        Button(String(localized: .settings)) {
             showSettingsWindow()
         }
         .keyboardShortcut(",")
-        Button(L10n.aboutEjectkey) {
+        Button(String(localized: .aboutEjectkey)) {
             showAbout()
         }
-        Button(L10n.checkForUpdates, action: updaterViewModel.checkForUpdates)
-        Button(L10n.quitEjectkey) {
+        Button(String(localized: .checkForUpdates), action: updaterViewModel.checkForUpdates)
+        Button(String(localized: .quitEjectkey)) {
             quitApp()
         }
         .keyboardShortcut("Q")

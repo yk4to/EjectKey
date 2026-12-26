@@ -50,17 +50,17 @@ struct SettingsView: View {
     private func getDisplayName(_ name: SettingsPage.Name) -> String {
         switch name {
         case .general:
-            return L10n.general
+            return String(localized: .general)
         case .shortcuts:
-            return L10n.shortcuts
+            return String(localized: .shortcuts)
         case .notifications:
-            return L10n.notifications
+            return String(localized: .notifications)
         case .touchbar:
-            return L10n.touchBar
+            return String(localized: .touchBar)
         case .experimental:
-            return L10n.experimental
+            return String(localized: .experimental)
         case .about:
-            return L10n.about
+            return String(localized: .about)
         }
     }
     
