@@ -13,7 +13,6 @@
 		D6288AD9289EB5DC00F80FF1 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6288AD8289EB5DC00F80FF1 /* Preview Assets.xcassets */; };
 		D6288AE2289EBD1C00F80FF1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D6288AE4289EBD1C00F80FF1 /* Localizable.xcstrings */; };
 		D6288AEE289EC0E200F80FF1 /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = D6288AED289EC0E200F80FF1 /* Defaults */; };
-		D6288AF4289EC11700F80FF1 /* SFSafeSymbols in Frameworks */ = {isa = PBXBuildFile; productRef = D6288AF3289EC11700F80FF1 /* SFSafeSymbols */; };
 		D6288AF8289EC3F200F80FF1 /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AF7289EC3F200F80FF1 /* Commands.swift */; };
 		D6288AFA289EC41900F80FF1 /* Observers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AF9289EC41900F80FF1 /* Observers.swift */; };
 		D6288AFC289EC43400F80FF1 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288AFB289EC43400F80FF1 /* Notifications.swift */; };
@@ -76,7 +75,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D6288AF4289EC11700F80FF1 /* SFSafeSymbols in Frameworks */,
 				D6EF55A92962F714002E36EC /* Sparkle in Frameworks */,
 				D6288B4128A0CB9800F80FF1 /* KeyboardShortcuts in Frameworks */,
 				D6288AEE289EC0E200F80FF1 /* Defaults in Frameworks */,
@@ -188,7 +186,6 @@
 			name = EjectKey;
 			packageProductDependencies = (
 				D6288AED289EC0E200F80FF1 /* Defaults */,
-				D6288AF3289EC11700F80FF1 /* SFSafeSymbols */,
 				D6288B4028A0CB9800F80FF1 /* KeyboardShortcuts */,
 				D6EF55A82962F714002E36EC /* Sparkle */,
 			);
@@ -223,7 +220,6 @@
 			mainGroup = D6288AC5289EB5DB00F80FF1;
 			packageReferences = (
 				D6288AEC289EC0E200F80FF1 /* XCRemoteSwiftPackageReference "Defaults" */,
-				D6288AF2289EC11700F80FF1 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */,
 				D6288B3F28A0CB9800F80FF1 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
 				D6EF55A72962F714002E36EC /* XCRemoteSwiftPackageReference "Sparkle" */,
 				D68DAFAC297993D4009062CB /* XCRemoteSwiftPackageReference "SwiftLintPlugin" */,
@@ -508,14 +504,6 @@
 				kind = branch;
 			};
 		};
-		D6288AF2289EC11700F80FF1 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SFSafeSymbols/SFSafeSymbols";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.0;
-			};
-		};
 		D6288B3F28A0CB9800F80FF1 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
@@ -547,11 +535,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D6288AEC289EC0E200F80FF1 /* XCRemoteSwiftPackageReference "Defaults" */;
 			productName = Defaults;
-		};
-		D6288AF3289EC11700F80FF1 /* SFSafeSymbols */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D6288AF2289EC11700F80FF1 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */;
-			productName = SFSafeSymbols;
 		};
 		D6288B4028A0CB9800F80FF1 /* KeyboardShortcuts */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -15,7 +15,7 @@ struct ExperimentalView: View {
     var body: some View {
         SettingsForm {
             Section {
-                Label(String(localized: .experimentalNote), systemSymbol: .exclamationmarkCircle)
+                Label(String(localized: .experimentalNote), systemImage: "exclamationmark.circle")
                     .foregroundColor(.secondary)
             }
             Section {

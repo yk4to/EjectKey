@@ -22,7 +22,7 @@ struct EjectKeyApp: App {
             MenuView(model: model)
                 .environmentObject(updaterViewModel)
         } label: {
-            Image(systemSymbol: .ejectFill)
+            Image(systemName: "eject.fill")
             if !(doNotDisplayNumbersWhenNothingIsConnected && model.allVolumes.isEmpty) {
                 Text(String(model.allVolumes.count))
                     .hidden(!showNumberOfConnectedVolumes)

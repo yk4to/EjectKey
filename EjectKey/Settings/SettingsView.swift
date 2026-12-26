@@ -7,7 +7,6 @@
 
 import SwiftUI
 import Defaults
-import SFSafeSymbols
 
 enum SettingsPage: String, CaseIterable, Defaults.Serializable {
     case general
@@ -31,18 +30,18 @@ enum SettingsPage: String, CaseIterable, Defaults.Serializable {
         }
     }
     
-    var icon: SFSymbol {
+    var icon: String {
         switch self {
         case .general:
-            return .gearshape
+            return "gearshape"
         case .shortcuts:
-            return .command
+            return "command"
         case .notifications:
-            return .bell
+            return "bell"
         case .experimental:
-            return .sparkles
+            return "sparkles"
         case .about:
-            return .infoCircle
+            return "info.circle"
         }
     }
 }
@@ -55,7 +54,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationSplitView {
             List(SettingsPage.allCases, id: \.self, selection: $selectedSettingsPage) { page in
-                Label(page.title, systemSymbol: page.icon)
+                Label(page.title, systemImage: page.icon)
             }
             .toolbar(removing: .sidebarToggle)
             .navigationSplitViewColumnWidth(190)

@@ -22,7 +22,7 @@ struct NotificationsView: View {
             if ( sendWhenVolumeIsConnected || sendWhenVolumeIsEjected ) && !isAuthed {
                 Section {
                     HStack {
-                        Label(String(localized: .notificationsAreNotAllowed), systemSymbol: .exclamationmarkTriangle)
+                        Label(String(localized: .notificationsAreNotAllowed), systemImage: "exclamationmark.triangle")
                         Button(String(localized: .openSettings)) {
                             NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Library/PreferencePanes/Notifications.prefPane"))
                         }

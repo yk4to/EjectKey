@@ -71,7 +71,7 @@ struct MenuView: View {
                             if let icon = volume.icon {
                                 Image(nsImage: icon)
                             } else {
-                                Image(systemSymbol: .externaldrive)
+                                Image(systemName: "externaldrive")
                             }
                             Text(volume.name)
                         }
@@ -82,7 +82,7 @@ struct MenuView: View {
                             if let icon = volume.icon {
                                 Image(nsImage: icon)
                             } else {
-                                Image(systemSymbol: .externaldrive)
+                                Image(systemName: "externaldrive")
                             }
                             Text(volume.name)
                         }
