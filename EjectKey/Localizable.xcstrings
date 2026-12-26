@@ -687,13 +687,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show \"Move to Trash\" dialog when ejecting a virtual disk image if associated .dmg files exist in the Downloads folder"
+            "value" : "Show \"Move to Trash\" dialog for the .dmg file when ejecting a disk image"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ディスクイメージの取り出し時にダウンロードフォルダ内に関連する.dmgファイルが存在した場合、「ゴミ箱に入れる」ダイアログを表示"
+            "value" : "ディスクイメージの取り出し時に、元の.dmgファイルを「ゴミ箱に入れる」ダイアログを表示"
           }
         }
       }
