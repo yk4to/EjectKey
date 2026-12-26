@@ -24,7 +24,7 @@ struct GeneralView: View {
             }
             Section {
                 Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $automaticallyChecksForUpdates)
-                    .onChange(of: automaticallyChecksForUpdates) { newValue in
+                    .onChange(of: automaticallyChecksForUpdates) { _, newValue in
                         updaterViewModel.automaticallyChecksForUpdates = newValue
                     }
                     .onAppear {

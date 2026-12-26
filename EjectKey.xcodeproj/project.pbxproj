@@ -30,7 +30,6 @@
 		D65AB5612A6CAACB00311461 /* Command.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65AB5602A6CAACB00311461 /* Command.swift */; };
 		D65DE2852A19F40D0051AAE3 /* SettingsForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65DE2842A19F40D0051AAE3 /* SettingsForm.swift */; };
 		D65DE28C2A19F4F40051AAE3 /* EffectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65DE28B2A19F4F40051AAE3 /* EffectView.swift */; };
-		D65DE28E2A1A0A810051AAE3 /* HideSidebarToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65DE28D2A1A0A810051AAE3 /* HideSidebarToggle.swift */; };
 		D696B78B29126D65001DD6FE /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B78A29126D65001DD6FE /* MenuView.swift */; };
 		D696B78F2912A19D001DD6FE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B78E2912A19D001DD6FE /* AppModel.swift */; };
 		D696B793291367FD001DD6FE /* Hidden.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B792291367FD001DD6FE /* Hidden.swift */; };
@@ -64,7 +63,6 @@
 		D65AB5602A6CAACB00311461 /* Command.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Command.swift; sourceTree = "<group>"; };
 		D65DE2842A19F40D0051AAE3 /* SettingsForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsForm.swift; sourceTree = "<group>"; };
 		D65DE28B2A19F4F40051AAE3 /* EffectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectView.swift; sourceTree = "<group>"; };
-		D65DE28D2A1A0A810051AAE3 /* HideSidebarToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideSidebarToggle.swift; sourceTree = "<group>"; };
 		D696B78929126B80001DD6FE /* EjectKey.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EjectKey.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D696B78A29126D65001DD6FE /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
 		D696B78E2912A19D001DD6FE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
@@ -170,7 +168,6 @@
 				D6288B18289EC7B600F80FF1 /* Unique.swift */,
 				D65AB5602A6CAACB00311461 /* Command.swift */,
 				D6EF55AB2962F76C002E36EC /* UpdaterViewModel.swift */,
-				D65DE28D2A1A0A810051AAE3 /* HideSidebarToggle.swift */,
 				D65DE28B2A19F4F40051AAE3 /* EffectView.swift */,
 			);
 			path = Utils;
@@ -277,7 +274,6 @@
 				D65DE28C2A19F4F40051AAE3 /* EffectView.swift in Sources */,
 				D696B78B29126D65001DD6FE /* MenuView.swift in Sources */,
 				D6288B4728A0CE2E00F80FF1 /* ShortcutsView.swift in Sources */,
-				D65DE28E2A1A0A810051AAE3 /* HideSidebarToggle.swift in Sources */,
 				D696B78F2912A19D001DD6FE /* AppModel.swift in Sources */,
 				D696B793291367FD001DD6FE /* Hidden.swift in Sources */,
 				D6EEFE162962BBA2002B64AA /* ExperimentalView.swift in Sources */,
@@ -355,7 +351,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -413,7 +409,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -447,7 +443,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.fus1on.EjectKey;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -479,7 +475,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.fus1on.EjectKey;
 				PRODUCT_NAME = "$(TARGET_NAME)";

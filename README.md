@@ -20,7 +20,7 @@ WIP
 
 ## Requirements
 
-EjectKey is currently supported on macOS 13.0 Ventura and higher.
+EjectKey is currently supported on macOS 14.0 Sonoma and higher.
 
 ## Features
 
@@ -33,14 +33,6 @@ EjectKey is currently supported on macOS 13.0 Ventura and higher.
 ![](https://user-images.githubusercontent.com/64204135/199972203-4d340156-d0da-4635-99fe-d9ab25443347.png)
 
 <img width="375" src="https://user-images.githubusercontent.com/64204135/199977122-cdf5f3a4-4588-43f1-a35e-b4abd799c0fe.png">
-
-## FAQs
-
-### Why does it need macOS Ventura?
-
-This app is developed to be a 100% SwiftUI app.
-
-This is because the API added by Ventura is necessary to implement the menu bar extra.
 
 ## Contributing
 

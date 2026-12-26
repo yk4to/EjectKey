@@ -90,6 +90,7 @@ struct SettingsView: View {
             }
             .listStyle(.sidebar)
             .navigationSplitViewColumnWidth(215)
+            .toolbar(removing: .sidebarToggle)
         } detail: {
             Group {
                 switch model.settingsTabSelection {
@@ -105,17 +106,10 @@ struct SettingsView: View {
                     AboutView()
                 }
             }
-            .hideSidebarToggle()
             .navigationSplitViewColumnWidth(500)
         }
         .navigationTitle(getDisplayName(model.settingsTabSelection))
-        .toolbar {
-            ToolbarItem(placement: .navigation) {
-                Rectangle()
-                    .frame(width: 10)
-                    .opacity(0)
-            }
-        }
+        .toolbarBackground(.hidden, for: .windowToolbar)
         .frame(minHeight: 418)
         .fixedSize(horizontal: true, vertical: false)
     }

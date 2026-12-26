@@ -18,7 +18,7 @@ struct MenuView: View {
     
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
     
-    @Environment(\.openWindow) var openWindow
+    @Environment(\.openSettings) var openSettings
     
     var body: some View {
         if model.units.isEmpty {
@@ -92,7 +92,7 @@ struct MenuView: View {
         }
         Divider()
         Button(String(localized: .settings)) {
-            showSettingsWindow()
+            showSettings()
         }
         .keyboardShortcut(",")
         Button(String(localized: .aboutEjectkey)) {
@@ -105,20 +105,15 @@ struct MenuView: View {
         .keyboardShortcut("Q")
     }
     
-    private func showSettingsWindow() {
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-        if let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "com_apple_SwiftUI_Settings_window" }) {
-            window.toolbarStyle = .unified
-            window.titlebarAppearsTransparent = true
-            if window.canBecomeMain {
-                window.orderFrontRegardless()
-            }
-        }
+    private func showSettings() {
+        openSettings()
+        // A menu bar app is not activated by opening a window
+        NSApp.activate(ignoringOtherApps: true)
     }
     
     private func showAbout() {
         model.settingsTabSelection = .about
-        showSettingsWindow()
+        showSettings()
     }
     
     private func quitApp() {

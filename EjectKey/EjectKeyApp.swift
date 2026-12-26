@@ -32,5 +32,6 @@ struct EjectKeyApp: App {
             SettingsView(model: model)
                 .environmentObject(updaterViewModel)
         }
+        .windowToolbarStyle(.unified)
     }
 }
