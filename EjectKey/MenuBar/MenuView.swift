@@ -95,11 +95,7 @@ struct MenuView: View {
         Label {
             Text(volume.name)
         } icon: {
-            if let icon = volume.icon {
-                Image(nsImage: icon)
-            } else {
-                Image(systemName: "externaldrive")
-            }
+            Image(nsImage: volume.icon)
         }
         // macOS 27 hides images in menus by default
         .labelStyle(.titleAndIcon)

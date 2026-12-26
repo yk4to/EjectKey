@@ -8,10 +8,8 @@
 // ref: https://github.com/bradleybernard/EjectBar/blob/master/EjectBar/Classes/Volume.swift
 // ref: https://github.com/nielsmouthaan/ejectify-macos/blob/main/ejectify/Model/ExternalVolume.swift
 // ref: https://github.com/phu54321/Semulov/blob/master/SLListCulprits.m
-// ref: https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverApp/Clover/Disks.swift
 
 import Cocoa
-import IOKit.kext
 
 nonisolated struct Volume: Sendable {
     
@@ -29,8 +27,6 @@ nonisolated struct Volume: Sendable {
     let isDiskImage: Bool
     let diskImageURL: URL?
     let isDiskImageReadOnly: Bool
-    private let iconBundleIdentifier: String?
-    private let iconFileName: String?
     
     init?(url: URL) {
         guard let resourceValues = try? url.resourceValues(forKeys: [.volumeIsInternalKey, .volumeLocalizedFormatDescriptionKey]) else {
@@ -74,10 +70,6 @@ nonisolated struct Volume: Sendable {
         self.isDiskImage = self.isVirtual && deviceVendor == "Apple" && deviceModel == "Disk Image"
         self.diskImageURL = self.isDiskImage ? Self.getDiskImageURL(of: disk) : nil
         self.isDiskImageReadOnly = Self.diskImageProperty("image-format-read-only", of: disk) as? Bool ?? false
-        
-        let iconDict = diskInfo[kDADiskDescriptionMediaIconKey] as? NSDictionary
-        self.iconBundleIdentifier = iconDict?[kCFBundleIdentifierKey as String] as? String
-        self.iconFileName = iconDict?[kIOBundleResourceFileKey] as? String
     }
     
     // Not the UUID, which some file systems lack and copies of a disk image share
@@ -85,12 +77,8 @@ nonisolated struct Volume: Sendable {
         bsdName
     }
     
-    var icon: NSImage? {
-        if let iconPath = getIconPath() {
-            return NSImage(byReferencingFile: iconPath)
-        } else {
-            return nil
-        }
+    var icon: NSImage {
+        NSWorkspace.shared.icon(forFile: url.path(percentEncoded: false))
     }
     
     @concurrent
@@ -101,27 +89,6 @@ nonisolated struct Volume: Sendable {
         ]
 
         try await FileManager.default.unmountVolume(at: url, options: options)
-    }
-    
-    private func getIconPath() -> String? {
-        let iconPath = url.appending(path: "/.VolumeIcon.icns").path(percentEncoded: false)
-        
-        if FileManager.default.fileExists(atPath: iconPath) {
-            return iconPath
-        }
-        
-        if let iconBundleIdentifier, let iconFileName {
-            let fileName = iconFileName as NSString
-            
-            let bundleUrl =
-                Unmanaged.takeRetainedValue(KextManagerCreateURLForBundleIdentifier(kCFAllocatorDefault, iconBundleIdentifier as CFString))() as URL
-            if let bundle = Bundle(url: bundleUrl),
-                let iconPath = bundle.path(forResource: fileName.deletingPathExtension, ofType: fileName.pathExtension)
-            {
-                return iconPath
-            }
-        }
-        return nil
     }
     
     // Off the main thread because every process has to be checked
