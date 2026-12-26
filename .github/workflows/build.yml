@@ -19,8 +19,7 @@ concurrency:
 
 jobs:
   build:
-    # Xcode 26 or later is required for the String Catalog symbols
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -67,8 +66,16 @@ jobs:
             -clonedSourcePackagesDirPath SourcePackages \
             -disableAutomaticPackageResolution \
             MARKETING_VERSION="$VERSION" \
-            CURRENT_PROJECT_VERSION="$BUILD" \
-            | xcbeautify --renderer github-actions
+            CURRENT_PROJECT_VERSION="$BUILD" 2>&1 \
+            | tee xcodebuild.log | xcbeautify --renderer github-actions
+      # xcbeautify can leave out the error that stopped the build
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+          if-no-files-found: ignore
       - name: Package
         env:
           ZIP: ${{ steps.version.outputs.zip }}

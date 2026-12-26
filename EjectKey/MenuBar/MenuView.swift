@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct MenuView: View {
-    @ObservedObject var model: AppModel
+    let model: AppModel
     
     private let settings = AppSettings.shared
     
-    @EnvironmentObject var updaterViewModel: UpdaterViewModel
+    @Environment(UpdaterViewModel.self) private var updaterViewModel
     
     @Environment(\.openSettings) var openSettings
     

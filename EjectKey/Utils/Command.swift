@@ -7,7 +7,7 @@
 
 import Foundation
 
-class Command {
+nonisolated class Command {
     private let process: Process?
     
     init(_ command: String, _ arguments: [String]) {

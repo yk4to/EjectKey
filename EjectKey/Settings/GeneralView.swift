@@ -9,13 +9,15 @@ import ServiceManagement
 import SwiftUI
 
 struct GeneralView: View {
-    @EnvironmentObject var updaterViewModel: UpdaterViewModel
+    @Environment(UpdaterViewModel.self) private var updaterViewModel
     
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
     
     @Bindable private var settings = AppSettings.shared
     
     var body: some View {
+        @Bindable var updaterViewModel = updaterViewModel
+        
         SettingsForm {
             Section {
                 Toggle(String(localized: .launchAtLogin), isOn: Binding(get: { launchesAtLogin }, set: setLaunchAtLogin))

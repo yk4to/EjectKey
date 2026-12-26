@@ -9,29 +9,36 @@
 // ref: https://github.com/RobotsAndPencils/XcodesApp/blob/main/Xcodes/Frontend/Preferences/UpdatesPreferencePane.swift
 
 import Combine
+import Observation
 import Sparkle
 
 // This view model class publishes when new updates can be checked by the user
-final class UpdaterViewModel: ObservableObject {
+@MainActor
+@Observable
+final class UpdaterViewModel {
     private let updaterController: SPUStandardUpdaterController
     
-    @Published var canCheckForUpdates = false
+    private(set) var canCheckForUpdates = false
+    
+    @ObservationIgnored private var cancellable: AnyCancellable?
     
     var automaticallyChecksForUpdates: Bool {
         get {
+            access(keyPath: \.automaticallyChecksForUpdates)
             return updaterController.updater.automaticallyChecksForUpdates
         }
         set(newValue) {
-            objectWillChange.send()
-            updaterController.updater.automaticallyChecksForUpdates = newValue
+            withMutation(keyPath: \.automaticallyChecksForUpdates) {
+                updaterController.updater.automaticallyChecksForUpdates = newValue
+            }
         }
     }
     
     init() {
         updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
         
-        updaterController.updater.publisher(for: \.canCheckForUpdates)
-            .assign(to: &$canCheckForUpdates)
+        cancellable = updaterController.updater.publisher(for: \.canCheckForUpdates)
+            .sink { [weak self] in self?.canCheckForUpdates = $0 }
         
         if automaticallyChecksForUpdates {
             updaterController.updater.checkForUpdatesInBackground()

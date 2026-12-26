@@ -5,17 +5,18 @@
 //  Created by Yuta Kato on 2022/11/02.
 //
 
-import Combine
+import Observation
 import UserNotifications
 
-final class AppModel: ObservableObject {
+@MainActor
+@Observable
+final class AppModel {
     
-    @Published var allVolumes: [Volume] = []
-    @Published var units: [Unit] = []
+    var allVolumes: [Volume] = []
+    var units: [Unit] = []
     
     let userNotificationCenter = UNUserNotificationCenter.current()
     
-    @MainActor
     init() {
         // For debug
         // AppSettings.shared.isFirstLaunch = true

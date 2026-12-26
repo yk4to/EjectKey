@@ -8,7 +8,7 @@
 import Foundation
 import Observation
 
-// Reads through to UserDefaults because settings are also read off the main thread
+@MainActor
 @Observable
 final class AppSettings {
     static let shared = AppSettings()
