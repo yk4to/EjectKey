@@ -6,7 +6,6 @@
 //
 
 import Cocoa
-import Defaults
 import UserNotifications
 
 extension AppModel {
@@ -28,7 +27,7 @@ extension AppModel {
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body
-            if Defaults[.soundWhenSendingNotifications] {
+            if AppSettings.shared.soundWhenSendingNotifications {
                 content.sound = sound
             }
             

@@ -1,14 +1,6 @@
 {
+  "originHash" : "8a057b96ec8d69a48a493aa911d124aba505f4b1e9a69fe5de1311c7d0c6f454",
   "pins" : [
-    {
-      "identity" : "defaults",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sindresorhus/Defaults",
-      "state" : {
-        "branch" : "main",
-        "revision" : "bd14dae265091c5fb1ba1123a52861ae9f2ede84"
-      }
-    },
     {
       "identity" : "keyboardshortcuts",
       "kind" : "remoteSourceControl",
@@ -16,24 +8,6 @@
       "state" : {
         "branch" : "main",
         "revision" : "de5b143889b9aa90a997b18e311527095dfb28e0"
-      }
-    },
-    {
-      "identity" : "launchatlogin-modern",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sindresorhus/LaunchAtLogin-Modern",
-      "state" : {
-        "branch" : "main",
-        "revision" : "9c41991631605c8ccfe0347bbcb5c659169f2ec5"
-      }
-    },
-    {
-      "identity" : "sfsafesymbols",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SFSafeSymbols/SFSafeSymbols",
-      "state" : {
-        "revision" : "c8c33d947d8a1c883aa19fd24e14fd738b06e369",
-        "version" : "3.3.2"
       }
     },
     {
@@ -55,5 +29,5 @@
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

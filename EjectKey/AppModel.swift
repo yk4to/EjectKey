@@ -5,7 +5,7 @@
 //  Created by Yuta Kato on 2022/11/02.
 //
 
-import Defaults
+import Combine
 import UserNotifications
 
 final class AppModel: ObservableObject {
@@ -17,13 +17,13 @@ final class AppModel: ObservableObject {
     
     init() {
         // For debug
-        // Defaults[.isFirstLaunch] = true
+        // AppSettings.shared.isFirstLaunch = true
         
-        if Defaults[.isFirstLaunch] {
+        if AppSettings.shared.isFirstLaunch {
             // Request permissions
             requestNotificationAuth()
             
-            Defaults[.isFirstLaunch] = false
+            AppSettings.shared.isFirstLaunch = false
         }
         
         setVolumeObservers()

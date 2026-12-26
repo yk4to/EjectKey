@@ -6,37 +6,50 @@
 //
 
 import SwiftUI
-import LaunchAtLogin
-import Defaults
+import ServiceManagement
 
 struct GeneralView: View {
     @EnvironmentObject var updaterViewModel: UpdaterViewModel
     
-    @Default(.showNumberOfConnectedVolumes) var showNumberOfConnectedVolumes
+    @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
+    
+    @Bindable private var settings = AppSettings.shared
 
     var body: some View {
         SettingsForm {
             Section {
-                LaunchAtLogin.Toggle {
-                    Text(.launchAtLogin)
-                }
+                Toggle(String(localized: .launchAtLogin), isOn: Binding(get: { launchesAtLogin }, set: setLaunchAtLogin))
             }
             Section {
                 Toggle(String(localized: .checkForUpdatesAutomatically), isOn: $updaterViewModel.automaticallyChecksForUpdates)
             }
             Section {
-                Defaults.Toggle(String(localized: .showNumberOfConnectedVolumes), key: .showNumberOfConnectedVolumes)
-                Defaults.Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), key: .doNotDisplayNumbersWhenNothingIsConnected)
-                    .disabled(!showNumberOfConnectedVolumes)
-                    .foregroundColor(showNumberOfConnectedVolumes ? .primary : .secondary)
+                Toggle(String(localized: .showNumberOfConnectedVolumes), isOn: $settings.showNumberOfConnectedVolumes)
+                Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), isOn: $settings.doNotDisplayNumbersWhenNothingIsConnected)
+                    .disabled(!settings.showNumberOfConnectedVolumes)
+                    .foregroundColor(settings.showNumberOfConnectedVolumes ? .primary : .secondary)
             }
             Section {
-                Defaults.Toggle(String(localized: .showEjectAllVolumesButton), key: .showEjectAllVolumesButton)
-                Defaults.Toggle(String(localized: .showEjectAllVolumesInDiskButtons), key: .showEjectAllVolumesInDiskButtons)
-                Defaults.Toggle(String(localized: .showActionMenu), key: .showActionMenu)
-                Defaults.Toggle(String(localized: .showDetailedInformation), key: .showDetailedInformation)
+                Toggle(String(localized: .showEjectAllVolumesButton), isOn: $settings.showEjectAllVolumesButton)
+                Toggle(String(localized: .showEjectAllVolumesInDiskButtons), isOn: $settings.showEjectAllVolumesInDiskButtons)
+                Toggle(String(localized: .showActionMenu), isOn: $settings.showActionMenu)
+                Toggle(String(localized: .showDetailedInformation), isOn: $settings.showDetailedInformation)
             }
         }
+    }
+    
+    private func setLaunchAtLogin(_ isEnabled: Bool) {
+        do {
+            if isEnabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("Failed to change launch at login: \(error.localizedDescription)")
+        }
+        // Registration can fail or wait for approval in System Settings
+        launchesAtLogin = SMAppService.mainApp.status == .enabled
     }
 }
 
