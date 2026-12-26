@@ -1,0 +1,22 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: 🚀 Enhancements
+      labels:
+        - enhancement
+    - title: 🐛 Bug Fixes
+      labels:
+        - bug
+    - title: 🌎 Localization
+      labels:
+        - localization
+    - title: 🧰 Maintenance
+      labels:
+        - chore
+        - documentation
+        - dependencies
+    - title: Other Changes
+      labels:
+        - '*'
