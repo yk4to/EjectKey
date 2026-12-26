@@ -36,7 +36,7 @@ struct MenuView: View {
                     if unit.isDiskImage {
                         Text(.diskImage)
                     } else {
-                        Text("\(unit.deviceVendor) \(unit.deviceModel) (\(unit.deviceProtocol))")
+                        Text(verbatim: "\(unit.deviceVendor) \(unit.deviceModel) (\(unit.deviceProtocol))")
                     }
                 } else {
                     let numbersStr = unit.numbers.map(String.init).joined(separator: ", ")
@@ -64,8 +64,8 @@ struct MenuView: View {
                             if showDetailedInformation {
                                 Divider()
                                 Text(volume.type)
-                                Text("\(String(localized: .size)): \(volume.size.formatted(.byteCount(style: .file)))")
-                                Text("ID: \(volume.bsdName)")
+                                Text(verbatim: "\(String(localized: .size)): \(volume.size.formatted(.byteCount(style: .file)))")
+                                Text(verbatim: "ID: \(volume.bsdName)")
                             }
                         } label: {
                             if let icon = volume.icon {

@@ -20,16 +20,16 @@ struct AboutView: View {
                     .resizable()
                     .frame(width: 110, height: 110)
                 VStack(alignment: .leading) {
-                    Text("EjectKey")
+                    Text(verbatim: "EjectKey")
                         .font(.largeTitle)
                     Spacer()
                         .frame(height: 0.4)
-                    Text("\(String(localized: .version)) \(version ?? "unknown") (\(build ?? "unknown"))")
+                    Text(verbatim: "\(String(localized: .version)) \(version ?? "unknown") (\(build ?? "unknown"))")
                         .foregroundColor(Color.secondary)
                         .textSelection(.enabled)
                     Spacer()
                         .frame(height: 10)
-                    Text("© 2022 Yuta Kato. All rights reserved.")
+                    Text(verbatim: "© 2022 Yuta Kato. All rights reserved.")
                         .foregroundColor(Color.secondary)
                         .font(.callout)
                     Spacer()
@@ -39,10 +39,12 @@ struct AboutView: View {
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack {
-                        Button("GitHub") {
+                        Button {
                             if let url = URL(string: "https://github.com/yk4to/EjectKey") {
                                 NSWorkspace.shared.open(url)
                             }
+                        } label: {
+                            Text(verbatim: "GitHub")
                         }
                         Button(String(localized: .license)) {
                             if let url = Bundle.main.url(forResource: "Acknowledgements", withExtension: "txt") {
