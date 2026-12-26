@@ -1,6 +1,6 @@
 # EjectKey Website
 
-![](https://github.com/fus1ondev/EjectKey/actions/workflows/jekyll.yml/badge.svg)
+![](https://github.com/yk4to/EjectKey/actions/workflows/jekyll.yml/badge.svg)
 
 This branch is a EjectKey website made with Jekyll and GitHub Pages.
 
