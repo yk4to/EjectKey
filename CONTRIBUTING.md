@@ -30,7 +30,7 @@ xcrun swift-format format --in-place --parallel --recursive EjectKey
 
 Use [Conventional Commits](https://www.conventionalcommits.org) for titles, such as `fix: Hide volumes that Finder does not show`. A scope is optional, as in `fix(menu): …`. They appear in the release notes and in the update window of the app, so describe what changes for the user.
 
-A label decides where a pull request appears. If you cannot add one, a maintainer will do it.
+A label decides where a pull request appears. Choose it by what users notice, not by the type in the title: a `perf` or `refactor` change that users notice is an `enhancement`. If you cannot add one, a maintainer will do it.
 
 | Label | Use for | In the release notes |
 |---|---|---|
