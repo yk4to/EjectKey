@@ -5,6 +5,7 @@
 //  Created by Yuta Kato on 2022/08/07.
 //
 
+import OSLog
 import ServiceManagement
 import SwiftUI
 
@@ -46,7 +47,7 @@ struct GeneralView: View {
                 try SMAppService.mainApp.unregister()
             }
         } catch {
-            NSLog("Failed to change launch at login: \(error.localizedDescription)")
+            Logger.settings.error("Failed to change launch at login: \(error.logCode, privacy: .public)")
         }
         // Registration can fail or wait for approval in System Settings
         launchesAtLogin = SMAppService.mainApp.status == .enabled
