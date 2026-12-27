@@ -48,15 +48,16 @@ nonisolated struct Volume: Sendable {
             let name = diskInfo[kDADiskDescriptionVolumeNameKey] as? String,
             let bsdName = diskInfo[kDADiskDescriptionMediaBSDNameKey] as? String,
             let size = diskInfo[kDADiskDescriptionMediaSizeKey] as? Int,
-            let deviceProtocol = diskInfo[kDADiskDescriptionDeviceProtocolKey] as? String,
-            let deviceModel = diskInfo[kDADiskDescriptionDeviceModelKey] as? String,
-            let deviceVendor = diskInfo[kDADiskDescriptionDeviceVendorKey] as? String,
             let devicePath = diskInfo[kDADiskDescriptionDevicePathKey] as? String,
             let unitNumber = diskInfo[kDADiskDescriptionMediaBSDUnitKey] as? Int
         else {
             return nil
         }
         
+        // The volume can be ejected without these
+        let deviceProtocol = diskInfo[kDADiskDescriptionDeviceProtocolKey] as? String ?? ""
+        let deviceModel = diskInfo[kDADiskDescriptionDeviceModelKey] as? String ?? ""
+        let deviceVendor = diskInfo[kDADiskDescriptionDeviceVendorKey] as? String ?? ""
         let type = resourceValues.volumeLocalizedFormatDescription ?? ""
         
         self.bsdName = bsdName

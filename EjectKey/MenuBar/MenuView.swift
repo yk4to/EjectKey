@@ -242,11 +242,13 @@ struct MenuView: View {
         if unit.isDiskImage {
             unit.volumes.first?.diskImageURL?.lastPathComponent ?? String(localized: .diskImage)
         } else {
-            [
-                "\(unit.deviceVendor) \(unit.deviceModel)".trimmingCharacters(in: .whitespaces),
-                unit.size?.formattedAsSize ?? "",
-            ].filter({ !$0.isEmpty }).joined(separator: "・")
+            [name(of: unit), unit.size?.formattedAsSize ?? ""].filter({ !$0.isEmpty }).joined(separator: "・")
         }
+    }
+    
+    private func name(of unit: Unit) -> String {
+        let name = "\(unit.deviceVendor) \(unit.deviceModel)".trimmingCharacters(in: .whitespaces)
+        return name.isEmpty ? String(localized: .diskNum(numbers: unit.numbers.map(String.init).joined(separator: ", "))) : name
     }
     
     private var volumeIds: [String] {
