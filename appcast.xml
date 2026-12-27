@@ -26,8 +26,12 @@
                             
                             
 
+                            
+                                <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+                            
+
                             <enclosure
-                                url="https://github.com/fus1ondev/EjectKey/releases/download/v0.1.0b107/EjectKey-0.1.0.zip"
+                                url="https://github.com/yk4to/EjectKey/releases/download/v0.1.0b107/EjectKey-0.1.0.zip"
                                 sparkle:version="107"
                                 sparkle:shortVersionString="0.1.0"
                                 sparkle:edSignature="gSEPmaHr8dmU9Ui+SBjqKtIMiSMWCFsCK0K8pPdZ2OIADZZPCYj9qBowjMiOkClEIdBFGY8H21AETuPhZ4dGAA=="
