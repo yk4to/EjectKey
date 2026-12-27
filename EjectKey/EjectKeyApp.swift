@@ -26,6 +26,7 @@ struct EjectKeyApp: App {
                     .hidden(!settings.showNumberOfConnectedVolumes)
             }
         }
+        .menuBarExtraStyle(.window)
         Settings {
             SettingsView()
                 .environment(updaterViewModel)

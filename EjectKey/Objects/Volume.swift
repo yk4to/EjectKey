@@ -10,6 +10,7 @@
 // ref: https://github.com/phu54321/Semulov/blob/master/SLListCulprits.m
 
 import Cocoa
+import IOKit.storage
 
 nonisolated struct Volume: Sendable {
     
@@ -17,6 +18,7 @@ nonisolated struct Volume: Sendable {
     let name: String
     let url: URL
     let size: Int
+    let diskSize: Int?
     let deviceProtocol: String
     let deviceModel: String
     let deviceVendor: String
@@ -27,9 +29,10 @@ nonisolated struct Volume: Sendable {
     let isDiskImage: Bool
     let diskImageURL: URL?
     let isDiskImageReadOnly: Bool
+    let isReadOnly: Bool
     
     init?(url: URL) {
-        guard let resourceValues = try? url.resourceValues(forKeys: [.volumeIsInternalKey, .volumeLocalizedFormatDescriptionKey]) else {
+        guard let resourceValues = try? url.resourceValues(forKeys: [.volumeIsInternalKey, .volumeIsReadOnlyKey, .volumeLocalizedFormatDescriptionKey]) else {
             return nil
         }
         
@@ -60,12 +63,14 @@ nonisolated struct Volume: Sendable {
         self.name = name
         self.url = url
         self.size = size
+        self.diskSize = Self.getDiskSize(of: disk)
         self.deviceProtocol = deviceProtocol
         self.deviceModel = deviceModel
         self.deviceVendor = deviceVendor
         self.devicePath = devicePath
         self.type = type
         self.unitNumber = unitNumber
+        self.isReadOnly = resourceValues.volumeIsReadOnly ?? false
         self.isVirtual = deviceProtocol == "Virtual Interface"
         self.isDiskImage = self.isVirtual && deviceVendor == "Apple" && deviceModel == "Disk Image"
         self.diskImageURL = self.isDiskImage ? Self.getDiskImageURL(of: disk) : nil
@@ -79,6 +84,24 @@ nonisolated struct Volume: Sendable {
     
     var icon: NSImage {
         NSWorkspace.shared.icon(forFile: url.path(percentEncoded: false))
+    }
+    
+    var details: String {
+        [type, size.formattedAsSize, isVirtual ? "" : deviceProtocol, bsdName].filter({ !$0.isEmpty }).joined(separator: "・")
+    }
+    
+    @concurrent
+    func getCapacity() async -> (available: Int, total: Int)? {
+        // A new URL, because URLs cache their resource values
+        let url = URL(filePath: url.path(percentEncoded: false))
+        guard let values = try? url.resourceValues(forKeys: [.volumeAvailableCapacityKey, .volumeTotalCapacityKey]),
+            let available = values.volumeAvailableCapacity,
+            let total = values.volumeTotalCapacity,
+            total > 0
+        else {
+            return nil
+        }
+        return (available, total)
     }
     
     @concurrent
@@ -110,6 +133,40 @@ nonisolated struct Volume: Sendable {
         }
         
         return pids.prefix(Int(size) / MemoryLayout<pid_t>.stride).compactMap({ NSRunningApplication(processIdentifier: $0) })
+    }
+    
+    private static func getDiskSize(of disk: DADisk) -> Int? {
+        let media = DADiskCopyIOMedia(disk)
+        defer {
+            IOObjectRelease(media)
+        }
+        var iterator = io_iterator_t()
+        let options = IOOptionBits(kIORegistryIterateRecursively | kIORegistryIterateParents)
+        guard IORegistryEntryCreateIterator(media, kIOServicePlane, options, &iterator) == KERN_SUCCESS else {
+            return nil
+        }
+        defer {
+            IOObjectRelease(iterator)
+        }
+        
+        // A disk without partitions has no other media above it
+        var size = property(kIOMediaSizeKey, of: media) as? Int
+        // An APFS container is also a whole disk, but the physical one is above it
+        while case let entry = IOIteratorNext(iterator), entry != 0 {
+            defer {
+                IOObjectRelease(entry)
+            }
+            if IOObjectConformsTo(entry, kIOMediaClass) != 0,
+                property(kIOMediaWholeKey, of: entry) as? Bool == true
+            {
+                size = property(kIOMediaSizeKey, of: entry) as? Int
+            }
+        }
+        return size
+    }
+    
+    private static func property(_ key: String, of entry: io_registry_entry_t) -> Any? {
+        IORegistryEntryCreateCFProperty(entry, key as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue()
     }
     
     private static func diskImageProperty(_ key: String, of disk: DADisk) -> Any? {

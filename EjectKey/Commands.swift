@@ -36,6 +36,7 @@ extension AppModel {
             return
         }
         ejectingVolumeIds.formUnion(ids)
+        failedVolumeIds.subtract(ids)
         
         Task {
             defer {
@@ -45,6 +46,7 @@ extension AppModel {
                 try await volume.unmount(unmountAndEject: ejectsDisk, withoutUI: false)
                 await notifyEjected(volumes, diskWasEjected: ejectsDisk)
             } catch {
+                failedVolumeIds.formUnion(ids)
                 await notifyEjectionFailed(volumes, error: error)
                 await showQuitDialog(for: volumes, error: error)
             }
@@ -132,6 +134,8 @@ extension AppModel {
         
         let devicePaths = Set(allVolumes.map(\.devicePath))
         units = devicePaths.map({ Unit(devicePath: $0, allVolumes: allVolumes) })
+        
+        failedVolumeIds.formIntersection(allVolumes.map(\.id))
     }
     
     func checkMountedVolumes(old: [Volume], new: [Volume]) {
