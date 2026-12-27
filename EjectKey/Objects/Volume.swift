@@ -11,6 +11,7 @@
 
 import Cocoa
 import IOKit.storage
+import OSLog
 
 nonisolated struct Volume: Sendable {
     
@@ -51,6 +52,7 @@ nonisolated struct Volume: Sendable {
             let devicePath = diskInfo[kDADiskDescriptionDevicePathKey] as? String,
             let unitNumber = diskInfo[kDADiskDescriptionMediaBSDUnitKey] as? Int
         else {
+            Logger.volumes.info("Skipped a volume because its disk could not be identified: \(url.path(percentEncoded: false))")
             return nil
         }
         
@@ -112,7 +114,14 @@ nonisolated struct Volume: Sendable {
             withoutUI ? .withoutUI : [],
         ]
 
-        try await FileManager.default.unmountVolume(at: url, options: options)
+        do {
+            try await FileManager.default.unmountVolume(at: url, options: options)
+            Logger.volumes.notice("Unmounted \(bsdName, privacy: .public), ejecting the disk: \(unmountAndEject)")
+        } catch {
+            let pid = (error as NSError).userInfo[NSFileManagerUnmountDissentingProcessIdentifierErrorKey] as? pid_t
+            Logger.volumes.error("Failed to unmount \(bsdName, privacy: .public): \(error.logCode, privacy: .public), refused by process \(pid ?? 0)")
+            throw error
+        }
     }
     
     // Off the main thread because every process has to be checked

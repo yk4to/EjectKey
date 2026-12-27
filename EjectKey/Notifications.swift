@@ -6,6 +6,7 @@
 //
 
 import Cocoa
+import OSLog
 import UserNotifications
 
 extension AppModel {
@@ -28,7 +29,11 @@ extension AppModel {
         }
         
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)
-        try? await userNotificationCenter.add(request)
+        do {
+            try await userNotificationCenter.add(request)
+        } catch {
+            Logger.notifications.error("Failed to send a notification: \(error.logCode, privacy: .public)")
+        }
     }
     
     func confirm(alertStyle: NSAlert.Style, messageText: String, informativeText: String, buttonTitle: String) async -> Bool {
