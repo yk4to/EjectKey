@@ -36,9 +36,6 @@ extension AppModel {
         failedVolumeIds.subtract(ids)
         
         Task {
-            defer {
-                ejectingVolumeIds.subtract(ids)
-            }
             do {
                 let diskWasEjected = try await unmount(volumes, ejectsDisk: ejectsDisk)
                 await notifyEjected(volumes, diskWasEjected: diskWasEjected)
@@ -71,6 +68,7 @@ extension AppModel {
         }
         lastUnmounts[devicePath] = task
         defer {
+            ejectingVolumeIds.subtract(ids)
             if lastUnmounts[devicePath] == task {
                 lastUnmounts[devicePath] = nil
             }
@@ -120,8 +118,13 @@ extension AppModel {
     }
     
     private func showQuitDialog(for volumes: [Volume], error: Error) async {
-        if !AppSettings.shared.showQuitDialogWhenEjectionFails {
+        let ids = volumes.map(\.id)
+        guard AppSettings.shared.showQuitDialogWhenEjectionFails, quitDialogVolumeIds.isDisjoint(with: ids) else {
             return
+        }
+        quitDialogVolumeIds.formUnion(ids)
+        defer {
+            quitDialogVolumeIds.subtract(ids)
         }
         
         var culpritApps: Set<NSRunningApplication> = []
@@ -143,14 +146,13 @@ extension AppModel {
             app.localizedName ?? app.bundleIdentifier ?? String(app.processIdentifier)
         }).sorted().joined(separator: "\n")
         
-        alert(
+        let isConfirmed = await confirm(
             alertStyle: .warning,
             messageText: String(localized: .theFollowingApplicationsAreUsingVol(volumeName: names(of: volumes))),
             informativeText: infoText,
-            buttonTitle: String(localized: .quit),
-            showCancelButton: true,
-            hasDestructiveAction: true
-        ) {
+            buttonTitle: String(localized: .quit)
+        )
+        if isConfirmed {
             culpritApps.forEach({ $0.terminate() })
         }
     }
@@ -216,20 +218,19 @@ extension AppModel {
         }
         
         Task {
-            alert(
+            let isConfirmed = await confirm(
                 alertStyle: .informational,
                 messageText: String(localized: .foundTheFollowingDmgFiles),
                 informativeText: dmgFiles.map({ ($0.path(percentEncoded: false) as NSString).abbreviatingWithTildeInPath }).sorted().joined(separator: "\n"),
-                buttonTitle: String(localized: .moveToTrash),
-                showCancelButton: true,
-                hasDestructiveAction: true
-            ) {
-                self.moveToTrash(dmgFiles)
+                buttonTitle: String(localized: .moveToTrash)
+            )
+            if isConfirmed {
+                await moveToTrash(dmgFiles)
             }
         }
     }
     
-    private func moveToTrash(_ dmgFiles: Set<URL>) {
+    private func moveToTrash(_ dmgFiles: Set<URL>) async {
         // An image can be opened again or removed while the dialog is shown
         let connectedImages = mountedVolumes().compactMap(\.diskImageURL)
         let remainingFiles = dmgFiles.filter({ url in
@@ -242,7 +243,7 @@ extension AppModel {
                 try FileManager.default.trashItem(at: dmgFile, resultingItemURL: nil)
                 hasMovedFile = true
             } catch {
-                NSAlert(error: error).runModal()
+                await run(NSAlert(error: error))
             }
         }
         if hasMovedFile {

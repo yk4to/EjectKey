@@ -31,25 +31,25 @@ extension AppModel {
         try? await userNotificationCenter.add(request)
     }
     
-    func alert(
-        alertStyle: NSAlert.Style, messageText: String, informativeText: String, buttonTitle: String, showCancelButton: Bool, hasDestructiveAction: Bool,
-        completionHandler: (() -> Void)?
-    ) {
+    func confirm(alertStyle: NSAlert.Style, messageText: String, informativeText: String, buttonTitle: String) async -> Bool {
         let alert = NSAlert()
         alert.alertStyle = alertStyle
         alert.messageText = messageText
         alert.informativeText = informativeText
-        alert.addButton(withTitle: buttonTitle)
-        if showCancelButton {
-            alert.addButton(withTitle: String(localized: .cancel))
-        }
-        alert.buttons.first?.hasDestructiveAction = hasDestructiveAction
-        let response = alert.runModal()
-        switch response {
-        case .alertFirstButtonReturn:
-            completionHandler?()
-        default:
-            break
+        alert.addButton(withTitle: buttonTitle).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: .cancel))
+        return await run(alert) == .alertFirstButtonReturn
+    }
+    
+    // Called from a task, runModal() would hold up all other tasks on the main actor
+    @discardableResult
+    func run(_ alert: NSAlert) async -> NSApplication.ModalResponse {
+        await withCheckedContinuation { continuation in
+            RunLoop.main.perform {
+                MainActor.assumeIsolated {
+                    continuation.resume(returning: alert.runModal())
+                }
+            }
         }
     }
 }
