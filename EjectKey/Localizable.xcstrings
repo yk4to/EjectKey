@@ -18,23 +18,6 @@
         }
       }
     },
-    "about_ejectkey" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About EjectKey"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EjectKeyについて"
-          }
-        }
-      }
-    },
     "acknowledgments" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -15,6 +15,7 @@ struct MenuView: View {
         case unit(String)
         case ejectAll
         case settings
+        case quit
     }
     
     private struct Group: Identifiable {
@@ -36,8 +37,6 @@ struct MenuView: View {
     @State private var isEjectAllVisible = false
     @State private var screenHeight = NSScreen.main?.visibleFrame.height
     @FocusState private var isFocused: Bool
-    
-    @Environment(UpdaterViewModel.self) private var updaterViewModel
     
     @Environment(\.openSettings) private var openSettings
     @Environment(\.dismiss) private var dismiss
@@ -80,10 +79,10 @@ struct MenuView: View {
                         isEjectAllVisible = showsEjectAll
                     }
                 }
-            row(.settings) {
-                Text(.settings)
-                    .foregroundStyle(MenuMetrics.textStyle)
-            }
+            textRow(.settings, title: String(localized: .settings))
+                .keyboardShortcut(",")
+            textRow(.quit, title: String(localized: .quitEjectkey))
+                .keyboardShortcut("q")
         }
         .padding(.bottom, MenuMetrics.inset)
         .frame(width: MenuMetrics.width)
@@ -123,17 +122,6 @@ struct MenuView: View {
         .onDisappear {
             isOpen = false
         }
-        .background {
-            // Shortcuts inside a closed menu do not work
-            VStack {
-                Button(String(localized: .settings), action: showSettings)
-                    .keyboardShortcut(",")
-                Button(String(localized: .quitEjectkey), action: quitApp)
-                    .keyboardShortcut("q")
-            }
-            .opacity(0)
-            .accessibilityHidden(true)
-        }
     }
     
     private var header: some View {
@@ -141,30 +129,8 @@ struct MenuView: View {
             .fontWeight(.semibold)
             .foregroundStyle(MenuMetrics.textStyle)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // An overlay, so that the button does not make the header taller
-            .overlay(alignment: .trailing) {
-                moreMenu
-            }
             .padding(.horizontal, MenuMetrics.inset * 2)
             .padding(.vertical, MenuMetrics.headerPadding)
-    }
-    
-    private var moreMenu: some View {
-        Menu {
-            Button(String(localized: .aboutEjectkey), action: showAbout)
-            Button(String(localized: .checkForUpdates), action: updaterViewModel.checkForUpdates)
-                .disabled(!updaterViewModel.canCheckForUpdates)
-            Divider()
-            Button(String(localized: .quitEjectkey), action: quitApp)
-        } label: {
-            Image(systemName: "ellipsis.circle")
-                .imageScale(.large)
-                .foregroundStyle(.secondary)
-        }
-        .menuStyle(.button)
-        .buttonStyle(.plain)
-        .menuIndicator(.hidden)
-        .fixedSize()
     }
     
     private var divider: some View {
@@ -174,11 +140,8 @@ struct MenuView: View {
     }
     
     private var ejectAllSection: some View {
-        row(.ejectAll) {
-            Text(.ejectAllVolumes)
-                .foregroundStyle(MenuMetrics.textStyle)
-        }
-        .fixedSize(horizontal: false, vertical: true)
+        textRow(.ejectAll, title: String(localized: .ejectAllVolumes))
+            .fixedSize(horizontal: false, vertical: true)
     }
     
     private var volumeList: some View {
@@ -313,7 +276,7 @@ struct MenuView: View {
         if showsEjectAll {
             items.append(.ejectAll)
         }
-        return items + [.settings]
+        return items + [.settings, .quit]
     }
     
     private func row(_ item: Item, @ViewBuilder content: () -> some View) -> some View {
@@ -328,6 +291,13 @@ struct MenuView: View {
         .transition(.menuRow)
     }
     
+    private func textRow(_ item: Item, title: String) -> some View {
+        row(item) {
+            Text(title)
+                .foregroundStyle(MenuMetrics.textStyle)
+        }
+    }
+    
     private func select(_ item: Item, isHovered: Bool) {
         if isHovered {
             selection = item
@@ -337,8 +307,13 @@ struct MenuView: View {
     }
     
     private func activateUnlessMoving(_ item: Item) {
-        // Another volume may have just moved under the pointer
-        if !areRowsMoving || item == .settings {
+        switch item {
+        case .volume, .unit, .ejectAll:
+            // Another volume may have just moved under the pointer
+            if !areRowsMoving {
+                activate(item)
+            }
+        default:
             activate(item)
         }
     }
@@ -376,6 +351,8 @@ struct MenuView: View {
             model.ejectAll()
         case .settings:
             showSettings()
+        case .quit:
+            NSApplication.shared.terminate(nil)
         }
     }
     
@@ -384,15 +361,6 @@ struct MenuView: View {
         openSettings()
         // A menu bar app is not activated by opening a window
         NSApp.activate(ignoringOtherApps: true)
-    }
-    
-    private func showAbout() {
-        settings.selectedSettingsPage = .about
-        showSettings()
-    }
-    
-    private func quitApp() {
-        NSApplication.shared.terminate(nil)
     }
 }
 

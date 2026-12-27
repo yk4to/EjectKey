@@ -18,7 +18,6 @@ struct EjectKeyApp: App {
         
         MenuBarExtra {
             MenuView(model: model)
-                .environment(updaterViewModel)
         } label: {
             Image(systemName: "eject.fill")
             if !(settings.doNotDisplayNumbersWhenNothingIsConnected && model.allVolumes.isEmpty) {
