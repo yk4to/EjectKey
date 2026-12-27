@@ -34,8 +34,6 @@ struct GeneralView: View {
             Section {
                 Toggle(String(localized: .showEjectAllVolumesButton), isOn: $settings.showEjectAllVolumesButton)
                 Toggle(String(localized: .showEjectAllVolumesInDiskButtons), isOn: $settings.showEjectAllVolumesInDiskButtons)
-                Toggle(String(localized: .showActionMenu), isOn: $settings.showActionMenu)
-                Toggle(String(localized: .showDetailedInformation), isOn: $settings.showDetailedInformation)
             }
         }
     }

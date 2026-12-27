@@ -26,6 +26,7 @@
 		D6288B4728A0CE2E00F80FF1 /* ShortcutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6288B4628A0CE2E00F80FF1 /* ShortcutsView.swift */; };
 		D65DE2852A19F40D0051AAE3 /* SettingsForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65DE2842A19F40D0051AAE3 /* SettingsForm.swift */; };
 		D696B78B29126D65001DD6FE /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B78A29126D65001DD6FE /* MenuView.swift */; };
+		D6A0000129126D65001DD6FE /* MenuRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A0000229126D65001DD6FE /* MenuRow.swift */; };
 		D696B78F2912A19D001DD6FE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B78E2912A19D001DD6FE /* AppModel.swift */; };
 		D696B793291367FD001DD6FE /* Hidden.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B792291367FD001DD6FE /* Hidden.swift */; };
 		D696B7962913CD57001DD6FE /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D696B7952913CD57001DD6FE /* AboutView.swift */; };
@@ -57,6 +58,7 @@
 		D65DE2842A19F40D0051AAE3 /* SettingsForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsForm.swift; sourceTree = "<group>"; };
 		D696B78929126B80001DD6FE /* EjectKey.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EjectKey.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D696B78A29126D65001DD6FE /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		D6A0000229126D65001DD6FE /* MenuRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuRow.swift; sourceTree = "<group>"; };
 		D696B78E2912A19D001DD6FE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		D696B792291367FD001DD6FE /* Hidden.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hidden.swift; sourceTree = "<group>"; };
 		D696B7952913CD57001DD6FE /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
@@ -131,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				D696B78A29126D65001DD6FE /* MenuView.swift */,
+				D6A0000229126D65001DD6FE /* MenuRow.swift */,
 			);
 			path = MenuBar;
 			sourceTree = "<group>";
@@ -247,6 +250,7 @@
 				D6EEFE192962C335002B64AA /* Unit.swift in Sources */,
 				D6288AFA289EC41900F80FF1 /* Observers.swift in Sources */,
 				D696B78B29126D65001DD6FE /* MenuView.swift in Sources */,
+				D6A0000129126D65001DD6FE /* MenuRow.swift in Sources */,
 				D6288B4728A0CE2E00F80FF1 /* ShortcutsView.swift in Sources */,
 				D696B78F2912A19D001DD6FE /* AppModel.swift in Sources */,
 				D696B793291367FD001DD6FE /* Hidden.swift in Sources */,

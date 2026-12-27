@@ -60,14 +60,6 @@ final class AppSettings {
         get { self["showEjectAllVolumesInDiskButtons", \.showEjectAllVolumesInDiskButtons] }
         set { self["showEjectAllVolumesInDiskButtons", \.showEjectAllVolumesInDiskButtons] = newValue }
     }
-    var showActionMenu: Bool {
-        get { self["showActionMenu", \.showActionMenu] }
-        set { self["showActionMenu", \.showActionMenu] = newValue }
-    }
-    var showDetailedInformation: Bool {
-        get { self["showDetailedInformation", \.showDetailedInformation] }
-        set { self["showDetailedInformation", \.showDetailedInformation] = newValue }
-    }
     
     // Notifications
     var sendWhenVolumeIsConnected: Bool {

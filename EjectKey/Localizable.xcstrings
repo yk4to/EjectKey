@@ -18,23 +18,6 @@
         }
       }
     },
-    "about_ejectkey" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About EjectKey"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EjectKeyについて"
-          }
-        }
-      }
-    },
     "acknowledgments" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48,6 +31,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このプロジェクトはオープンソースであり、MITライセンスの下で開発されています。"
+          }
+        }
+      }
+    },
+    "available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(capacity)@ available"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(capacity)@空き"
           }
         }
       }
@@ -116,6 +116,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プレリリースされたバージョンも確認する"
+          }
+        }
+      }
+    },
+    "could_not_eject" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not be ejected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り出せませんでした"
           }
         }
       }
@@ -252,6 +269,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld個のボリュームを取り出す"
+          }
+        }
+      }
+    },
+    "ejecting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecting…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り出し中…"
           }
         }
       }
@@ -592,40 +626,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ショートカット"
-          }
-        }
-      }
-    },
-    "show_action_menu" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show action menu"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アクションメニューを表示"
-          }
-        }
-      }
-    },
-    "show_detailed_information" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show detailed information"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "詳細な情報を表示"
           }
         }
       }
