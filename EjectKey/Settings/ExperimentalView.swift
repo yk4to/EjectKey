@@ -14,7 +14,7 @@ struct ExperimentalView: View {
         SettingsForm {
             Section {
                 Label(String(localized: .experimentalNote), systemImage: "exclamationmark.circle")
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
             }
             Section {
                 Toggle(String(localized: .showQuitDialogWhenEjectionFails), isOn: $settings.showQuitDialogWhenEjectionFails)
@@ -26,8 +26,6 @@ struct ExperimentalView: View {
     }
 }
 
-struct ExperimentalView_Previews: PreviewProvider {
-    static var previews: some View {
-        ExperimentalView()
-    }
+#Preview {
+    ExperimentalView()
 }

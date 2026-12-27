@@ -20,8 +20,6 @@ struct ShortcutsView: View {
     }
 }
 
-struct ShortcutsView_Previews: PreviewProvider {
-    static var previews: some View {
-        ShortcutsView()
-    }
+#Preview {
+    ShortcutsView()
 }
