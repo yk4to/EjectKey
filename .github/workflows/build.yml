@@ -9,6 +9,9 @@ on:
       - '*.md'
       - '.github/workflows/jekyll.yml'
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - '.github/workflows/jekyll.yml'
 
 permissions:
   contents: read
@@ -136,7 +139,9 @@ jobs:
           SIGNATURE: ${{ steps.sign.outputs.signature }}
         run: |
           old_drafts=$(gh api "repos/$GH_REPO/releases" --jq '.[] | select(.draft and .name == env.NAME) | .id')
-          gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq .body > notes.md
+          cp repo/.github/release-notes.md notes.md
+          printf '\n' >> notes.md
+          gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq .body >> notes.md
           # The website reads up to the last "-->", so the signature must come last
           printf '\n<!-- sparkle:edSignature=%s -->\n' "$SIGNATURE" >> notes.md
           gh release create "$TAG" "$ZIP" --draft --target "$GITHUB_SHA" --title "$NAME" --notes-file notes.md
