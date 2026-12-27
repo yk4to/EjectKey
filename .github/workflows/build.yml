@@ -9,6 +9,9 @@ on:
       - '*.md'
       - '.github/workflows/jekyll.yml'
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - '.github/workflows/jekyll.yml'
 
 permissions:
   contents: read
