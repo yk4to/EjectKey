@@ -16,6 +16,7 @@ final class AppModel {
     var units: [Unit] = []
     var ejectingVolumeIds: Set<String> = []
     var failedVolumeIds: Set<String> = []
+    @ObservationIgnored var lastUnmounts: [String: Task<Bool, Error>] = [:]
     
     let userNotificationCenter = UNUserNotificationCenter.current()
     

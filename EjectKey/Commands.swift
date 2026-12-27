@@ -10,12 +10,7 @@ import AudioToolbox
 
 extension AppModel {
     func eject(_ volume: Volume) {
-        guard let unit = units.first(where: { $0.devicePath == volume.devicePath }) else {
-            return
-        }
-        let isLastVolume = unit.volumes.count == 1
-        
-        eject([volume], ejectsDisk: isLastVolume)
+        eject([volume], ejectsDisk: false)
     }
     
     func ejectAll() {
@@ -25,14 +20,16 @@ extension AppModel {
     }
     
     func ejectAllVolumeInDisk(_ unit: Unit) {
-        eject(unit.volumes, ejectsDisk: true)
+        if ejectingVolumeIds.isDisjoint(with: unit.volumes.map(\.id)) {
+            eject(unit.volumes, ejectsDisk: true)
+        } else {
+            unit.volumes.forEach(eject)
+        }
     }
     
-    // Ejecting the disk through one of its volumes also unmounts the others
     private func eject(_ volumes: [Volume], ejectsDisk: Bool) {
         let ids = volumes.map(\.id)
-        // Once a volume is gone, its path belongs to the startup disk
-        guard let volume = volumes.first, ejectingVolumeIds.isDisjoint(with: ids) else {
+        guard ejectingVolumeIds.isDisjoint(with: ids) else {
             return
         }
         ejectingVolumeIds.formUnion(ids)
@@ -43,14 +40,42 @@ extension AppModel {
                 ejectingVolumeIds.subtract(ids)
             }
             do {
-                try await volume.unmount(unmountAndEject: ejectsDisk, withoutUI: false)
-                await notifyEjected(volumes, diskWasEjected: ejectsDisk)
+                let diskWasEjected = try await unmount(volumes, ejectsDisk: ejectsDisk)
+                await notifyEjected(volumes, diskWasEjected: diskWasEjected)
             } catch {
                 failedVolumeIds.formUnion(ids)
                 await notifyEjectionFailed(volumes, error: error)
                 await showQuitDialog(for: volumes, error: error)
             }
         }
+    }
+    
+    // One at a time per disk, because only the last volume ejects the disk
+    private func unmount(_ volumes: [Volume], ejectsDisk: Bool) async throws -> Bool {
+        let ids = volumes.map(\.id)
+        let devicePath = volumes[0].devicePath
+        let previous = lastUnmounts[devicePath]
+        
+        let task = Task {
+            _ = await previous?.result
+            
+            let mountedVolumes = mountedVolumes().filter({ $0.devicePath == devicePath })
+            // Once a volume is gone, its path belongs to the startup disk
+            guard let volume = mountedVolumes.first(where: { ids.contains($0.id) }) else {
+                return mountedVolumes.isEmpty
+            }
+            let ejectsDisk = ejectsDisk || mountedVolumes.count == 1
+            // Ejecting the disk through one of its volumes also unmounts the others
+            try await volume.unmount(unmountAndEject: ejectsDisk, withoutUI: false)
+            return ejectsDisk
+        }
+        lastUnmounts[devicePath] = task
+        defer {
+            if lastUnmounts[devicePath] == task {
+                lastUnmounts[devicePath] = nil
+            }
+        }
+        return try await task.value
     }
     
     private func notifyEjected(_ volumes: [Volume], diskWasEjected: Bool) async {
@@ -128,9 +153,13 @@ extension AppModel {
         volumes.map(\.name).joined(separator: ", ")
     }
     
-    func setUnitsAndVolumes() {
+    private func mountedVolumes() -> [Volume] {
         let mountedVolumeURLs = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: .skipHiddenVolumes)
-        allVolumes = mountedVolumeURLs?.compactMap(Volume.init) ?? []
+        return mountedVolumeURLs?.compactMap(Volume.init) ?? []
+    }
+    
+    func setUnitsAndVolumes() {
+        allVolumes = mountedVolumes()
         
         let devicePaths = Set(allVolumes.map(\.devicePath))
         units = devicePaths.map({ Unit(devicePath: $0, allVolumes: allVolumes) })
