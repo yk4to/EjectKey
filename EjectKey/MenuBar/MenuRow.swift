@@ -51,6 +51,7 @@ struct VolumeLabel: View {
     // Kept because the icon can no longer be read while the row fades out
     @State private var icon: NSImage
     @State private var capacity: (available: Int, total: Int)?
+    @State private var openCount = 0
     
     init(volume: Volume, isEjecting: Bool, hasFailed: Bool) {
         self.volume = volume
@@ -94,13 +95,14 @@ struct VolumeLabel: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .task(id: volume.id) {
-            capacity = await volume.getCapacity()
+        .task(id: openCount) {
+            let capacity = await volume.getCapacity()
+            if !Task.isCancelled {
+                self.capacity = capacity
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
-            Task {
-                capacity = await volume.getCapacity()
-            }
+            openCount += 1
         }
     }
     
@@ -118,7 +120,7 @@ struct VolumeLabel: View {
     }
     
     private var usedFraction: Double {
-        capacity.map({ 1 - Double($0.available) / Double($0.total) }) ?? 0
+        capacity.map({ min(max(1 - Double($0.available) / Double($0.total), 0), 1) }) ?? 0
     }
     
     // A space keeps the height of the row until the capacity is known
