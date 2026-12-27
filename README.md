@@ -7,7 +7,7 @@
   <br>
   <br>
   <br>
-  <img width="800" src="https://user-images.githubusercontent.com/64204135/199971374-9e3f5fa1-5657-4b08-b055-b0e7da7ff496.png">
+  <img width="488" src=".github/images/menu.png" alt="The menu of EjectKey">
   <br>
   <br>
 </div>
@@ -30,7 +30,7 @@ EjectKey is currently supported on macOS 14.0 Sonoma and higher.
 - Global keyboard shortcut
 - Send notifications when a disk is connected and ejected
 
-![](https://user-images.githubusercontent.com/64204135/199972203-4d340156-d0da-4635-99fe-d9ab25443347.png)
+<img width="790" src=".github/images/settings.png" alt="The settings of EjectKey">
 
 <img width="375" src="https://user-images.githubusercontent.com/64204135/199977122-cdf5f3a4-4588-43f1-a35e-b4abd799c0fe.png">
 
