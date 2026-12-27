@@ -78,8 +78,14 @@ extension AppModel {
         return try await task.value
     }
     
+    private func sendsEjectionNotifications(about volumes: [Volume]) -> Bool {
+        let settings = AppSettings.shared
+        return settings.sendWhenVolumeIsEjected
+            && !(settings.doNotSendNotificationsAboutVirtualVolumes && volumes.contains(where: \.isVirtual))
+    }
+    
     private func notifyEjected(_ volumes: [Volume], diskWasEjected: Bool) async {
-        if !AppSettings.shared.sendWhenVolumeIsEjected {
+        if !sendsEjectionNotifications(about: volumes) {
             return
         }
         
@@ -101,7 +107,7 @@ extension AppModel {
     }
     
     private func notifyEjectionFailed(_ volumes: [Volume], error: Error) async {
-        if !AppSettings.shared.sendWhenVolumeIsEjected {
+        if !sendsEjectionNotifications(about: volumes) {
             return
         }
         
@@ -178,7 +184,7 @@ extension AppModel {
         Task {
             for volume in mountedVolumes {
                 if AppSettings.shared.doNotSendNotificationsAboutVirtualVolumes && volume.isVirtual {
-                    return
+                    continue
                 }
                 
                 await sendNotification(
