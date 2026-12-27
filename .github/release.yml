@@ -2,6 +2,8 @@ changelog:
   exclude:
     labels:
       - skip-changelog
+      - chore
+      - documentation
   categories:
     - title: 🚀 Enhancements
       labels:
@@ -12,11 +14,6 @@ changelog:
     - title: 🌎 Localization
       labels:
         - localization
-    - title: 🧰 Maintenance
-      labels:
-        - chore
-        - documentation
-        - dependencies
     - title: Other Changes
       labels:
         - '*'
