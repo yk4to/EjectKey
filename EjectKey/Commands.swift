@@ -224,12 +224,30 @@ extension AppModel {
                 showCancelButton: true,
                 hasDestructiveAction: true
             ) {
-                for dmgFile in dmgFiles {
-                    try? FileManager.default.trashItem(at: dmgFile, resultingItemURL: nil)
-                }
-                // Play the "Move to Trash" Sound
-                AudioServicesPlaySystemSound(0x10)
+                self.moveToTrash(dmgFiles)
             }
+        }
+    }
+    
+    private func moveToTrash(_ dmgFiles: Set<URL>) {
+        // An image can be opened again or removed while the dialog is shown
+        let connectedImages = mountedVolumes().compactMap(\.diskImageURL)
+        let remainingFiles = dmgFiles.filter({ url in
+            !connectedImages.contains(url) && FileManager.default.fileExists(atPath: url.path(percentEncoded: false))
+        })
+        
+        var hasMovedFile = false
+        for dmgFile in remainingFiles {
+            do {
+                try FileManager.default.trashItem(at: dmgFile, resultingItemURL: nil)
+                hasMovedFile = true
+            } catch {
+                NSAlert(error: error).runModal()
+            }
+        }
+        if hasMovedFile {
+            // Play the "Move to Trash" Sound
+            AudioServicesPlaySystemSound(0x10)
         }
     }
 }
