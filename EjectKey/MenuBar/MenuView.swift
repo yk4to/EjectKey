@@ -380,8 +380,6 @@ extension View {
     }
 }
 
-struct MenuView_Previews: PreviewProvider {
-    static var previews: some View {
-        MenuView(model: AppModel())
-    }
+#Preview {
+    MenuView(model: AppModel())
 }

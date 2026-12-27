@@ -29,7 +29,7 @@ struct GeneralView: View {
                 Toggle(String(localized: .showNumberOfConnectedVolumes), isOn: $settings.showNumberOfConnectedVolumes)
                 Toggle(String(localized: .doNotDisplayNumbersWhenNothingIsConnected), isOn: $settings.doNotDisplayNumbersWhenNothingIsConnected)
                     .disabled(!settings.showNumberOfConnectedVolumes)
-                    .foregroundColor(settings.showNumberOfConnectedVolumes ? .primary : .secondary)
+                    .foregroundStyle(settings.showNumberOfConnectedVolumes ? .primary : .secondary)
             }
             Section {
                 Toggle(String(localized: .showEjectAllVolumesButton), isOn: $settings.showEjectAllVolumesButton)
@@ -53,8 +53,7 @@ struct GeneralView: View {
     }
 }
 
-struct GeneralView_Previews: PreviewProvider {
-    static var previews: some View {
-        GeneralView()
-    }
+#Preview {
+    GeneralView()
+        .environment(UpdaterViewModel())
 }

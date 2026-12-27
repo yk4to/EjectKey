@@ -25,17 +25,17 @@ struct AboutView: View {
                     Spacer()
                         .frame(height: 0.4)
                     Text(verbatim: "\(String(localized: .version)) \(version ?? "unknown") (\(build ?? "unknown"))")
-                        .foregroundColor(Color.secondary)
+                        .foregroundStyle(.secondary)
                         .textSelection(.enabled)
                     Spacer()
                         .frame(height: 10)
                     Text(verbatim: "© 2022 Yuta Kato. All rights reserved.")
-                        .foregroundColor(Color.secondary)
+                        .foregroundStyle(.secondary)
                         .font(.callout)
                     Spacer()
                         .frame(height: 4)
                     Text(.acknowledgments)
-                        .foregroundColor(Color.secondary)
+                        .foregroundStyle(.secondary)
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack {
@@ -61,8 +61,7 @@ struct AboutView: View {
     }
 }
 
-struct AboutView_Previews: PreviewProvider {
-    static var previews: some View {
-        AboutView()
-    }
+#Preview {
+    AboutView()
+        .environment(UpdaterViewModel())
 }
