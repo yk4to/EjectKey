@@ -34,14 +34,16 @@ extension AppModel {
         }
         ejectingVolumeIds.formUnion(ids)
         failedVolumeIds.subtract(ids)
+        // Can no longer be read once the volume is gone
+        let icon = volumes.first?.icon
         
         Task {
             do {
                 let diskWasEjected = try await unmount(volumes, ejectsDisk: ejectsDisk)
-                await notifyEjected(volumes, diskWasEjected: diskWasEjected)
+                await notifyEjected(volumes, icon: icon, diskWasEjected: diskWasEjected)
             } catch {
                 failedVolumeIds.formUnion(ids)
-                await notifyEjectionFailed(volumes, error: error)
+                await notifyEjectionFailed(volumes, icon: icon, error: error)
                 await showQuitDialog(for: volumes, error: error)
             }
         }
@@ -82,7 +84,7 @@ extension AppModel {
             && !(settings.doNotSendNotificationsAboutVirtualVolumes && volumes.contains(where: \.isVirtual))
     }
     
-    private func notifyEjected(_ volumes: [Volume], diskWasEjected: Bool) async {
+    private func notifyEjected(_ volumes: [Volume], icon: NSImage?, diskWasEjected: Bool) async {
         if !sendsEjectionNotifications(about: volumes) {
             return
         }
@@ -99,12 +101,13 @@ extension AppModel {
         await sendNotification(
             title: String(localized: .volWasSuccessfullyEjected(volumeName: names(of: volumes))),
             body: body,
+            icon: icon,
             sound: .default,
             identifier: UUID().uuidString
         )
     }
     
-    private func notifyEjectionFailed(_ volumes: [Volume], error: Error) async {
+    private func notifyEjectionFailed(_ volumes: [Volume], icon: NSImage?, error: Error) async {
         if !sendsEjectionNotifications(about: volumes) {
             return
         }
@@ -112,6 +115,7 @@ extension AppModel {
         await sendNotification(
             title: String(localized: .failedToEjectVol(volumeName: names(of: volumes))),
             body: error.localizedDescription,
+            icon: icon,
             sound: .defaultCritical,
             identifier: UUID().uuidString
         )
@@ -194,6 +198,7 @@ extension AppModel {
                     body: volume.isVirtual
                         ? String(localized: .volIsAVirtualInterface(volumeName: volume.name))
                         : String(localized: .volIsAPhysicalDevice(volumeName: volume.name)),
+                    icon: volume.icon,
                     sound: .default,
                     identifier: UUID().uuidString
                 )
