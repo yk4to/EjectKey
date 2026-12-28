@@ -16,7 +16,7 @@ extension AppModel {
         }
     }
     
-    func sendNotification(title: String, body: String, sound: UNNotificationSound, identifier: String) async {
+    func sendNotification(title: String, body: String, icon: NSImage?, sound: UNNotificationSound, identifier: String) async {
         guard await userNotificationCenter.notificationSettings().authorizationStatus == .authorized else {
             return
         }
@@ -27,12 +27,33 @@ extension AppModel {
         if AppSettings.shared.soundWhenSendingNotifications {
             content.sound = sound
         }
+        if let attachment = icon.flatMap(makeAttachment) {
+            content.attachments = [attachment]
+        }
         
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)
         do {
             try await userNotificationCenter.add(request)
         } catch {
             Logger.notifications.error("Failed to send a notification: \(error.logCode, privacy: .public)")
+        }
+    }
+    
+    private func makeAttachment(of icon: NSImage) -> UNNotificationAttachment? {
+        var rect = NSRect(x: 0, y: 0, width: 256, height: 256)
+        guard let image = icon.cgImage(forProposedRect: &rect, context: nil, hints: nil),
+            let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
+        else {
+            return nil
+        }
+        // The system moves the file away when the notification is sent
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).png")
+        do {
+            try data.write(to: url)
+            return try UNNotificationAttachment(identifier: "", url: url)
+        } catch {
+            Logger.notifications.error("Failed to attach an icon: \(error.logCode, privacy: .public)")
+            return nil
         }
     }
     
